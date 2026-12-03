@@ -48,6 +48,13 @@ def index():
     return FileResponse(STATIC / "index.html")
 
 
+@app.get("/poster")
+@app.get("/poster/")
+def poster():
+    """갤러리워크용 인터랙티브 포스터 (관리 탭 맨 아래 버튼으로 진입)."""
+    return FileResponse(STATIC / "poster" / "index.html")
+
+
 @app.get("/manifest.webmanifest")
 def manifest():
     return FileResponse(STATIC / "manifest.webmanifest", media_type="application/manifest+json")

@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/static/poster/">
+<title>AlGoDo · 갤러리워크 포스터</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ink:#1b3032; --deep:#192b2e; --paper:#f8f9f6; --line:#cad3d0;
+  --violet:#535bbd; --violet-d:#464da9; --violet-l:#666de0; --lav:#eceefb; --mint:#e7eeeb;
+  --amber:#f4b740;
+  --ease-drop:cubic-bezier(.34,1.45,.5,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0f1d1f}
+body{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",system-ui,sans-serif;color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+
+/* 1920x1080 고정 캔버스를 화면에 맞춰 비율 그대로 확대/축소 */
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;
+  background:var(--paper);overflow:hidden;
+  background-image:radial-gradient(#d9e0dd 1.1px,transparent 1.2px);background-size:22px 22px}
+
+/* ---------- 제목 띠 ---------- */
+.band{position:absolute;left:36px;top:26px;width:1848px;height:176px;background:var(--deep);border-radius:22px 22px 60px 22px;
+  display:flex;align-items:stretch;overflow:hidden;color:#fff}
+.band .arrow{width:64px;background:var(--violet-l);display:flex;align-items:flex-start;justify-content:center;padding-top:16px;font-size:34px;line-height:1;color:var(--deep)}
+.band .titles{flex:1;padding:22px 40px 0 40px;position:relative}
+.band h1{font-family:Consolas,"Cascadia Mono","DejaVu Sans Mono",Menlo,monospace;font-size:100px;line-height:.95;letter-spacing:-.06em;font-weight:800;display:inline-block}
+.band h1 b{color:var(--violet-l);font-weight:900}
+.band .sub{display:inline-block;vertical-align:top;margin:20px 0 0 30px}
+.band .sub .s1{font-size:34px;font-weight:700;letter-spacing:-.04em}
+.band .sub .s2{display:inline-block;margin-top:12px;font-size:25px;font-weight:800;letter-spacing:-.03em;color:var(--deep);background:#fff;border-radius:40px;padding:6px 22px 7px}
+.band .sub .s2 em{font-style:normal;color:var(--violet)}
+.band .meta{position:absolute;left:44px;bottom:12px;font-size:14px;color:#9fb3b1;letter-spacing:.02em}
+.band .hint{position:absolute;right:28px;bottom:12px;font-size:14px;color:#c9d0ff;display:flex;align-items:center;gap:8px}
+.band .hint i{width:10px;height:10px;border-radius:50%;background:var(--violet-l);box-shadow:0 0 0 0 rgba(102,109,224,.6);animation:ping 2.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(102,109,224,.7)}80%,100%{box-shadow:0 0 0 12px rgba(102,109,224,0)}}
+.band .hero{width:300px;position:relative;background:#0b1020 url(img/hero.jpg) center/cover}
+.band .hero span{position:absolute;left:0;right:0;bottom:0;background:var(--violet-l);color:#fff;font-size:13px;font-weight:700;padding:7px 34px 7px 12px;text-align:right}
+
+/* ---------- 흐름 화살표 ---------- */
+.chev{position:absolute;width:54px;height:62px;color:var(--violet);z-index:1}
+.chev svg{width:100%;height:100%}
+
+/* ---------- 물방울 영역 ---------- */
+.blob{position:absolute;z-index:2;cursor:pointer;outline:none;
+  border-radius:var(--r);
+  transition:left .7s var(--ease-drop),top .7s var(--ease-drop),width .7s var(--ease-drop),height .7s var(--ease-drop),
+    border-radius .9s var(--ease-drop),box-shadow .5s ease,filter .4s ease,opacity .4s ease;
+  animation:wobble 11s ease-in-out infinite alternate;animation-delay:var(--d,0s);
+  box-shadow:0 14px 34px -18px rgba(27,48,50,.35)}
+.blob::before{/* 물방울 하이라이트 */content:"";position:absolute;left:30%;top:3.5%;width:22%;height:9%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.4),rgba(255,255,255,0));pointer-events:none;transition:opacity .4s}
+.blob .in{position:absolute;inset:var(--pad,13% 12% 12% 12%);display:flex;flex-direction:column;transition:inset .7s var(--ease-drop)}
+.blob .lab{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--violet);margin-bottom:6px}
+.blob h2{font-size:30px;line-height:1.2;letter-spacing:-.05em;font-weight:850;margin-bottom:10px}
+.blob .core{font-size:17px;line-height:1.5}
+.blob .more{opacity:0;max-height:0;overflow:hidden;transform:translateY(10px);
+  transition:opacity .25s ease,transform .25s ease,max-height .1s linear .25s;font-size:15.5px;line-height:1.55}
+@keyframes wobble{
+  0%{border-radius:var(--r)}
+  50%{border-radius:var(--r2)}
+  100%{border-radius:var(--r3)}
+}
+/* 열림 */
+.blob.open{z-index:20;animation:none;border-radius:var(--ro,80px 120px 90px 130px / 100px 80px 120px 90px);box-shadow:0 40px 90px -30px rgba(15,29,31,.55)}
+.blob.open::before{opacity:.25}
+.blob.open .in{inset:var(--pado,54px 70px 46px 70px)}
+.blob.open h2{font-size:36px}
+.blob.open .more{font-size:18.5px;line-height:1.6}
+.blob:not(.open) .long,.blob.open .short{display:none}
+.blob.open .more{opacity:1;max-height:900px;transform:none;transition:opacity .45s ease .32s,transform .55s var(--ease-drop) .32s,max-height 0s linear 0s}
+#stage.focus .blob:not(.open){filter:blur(1.5px) saturate(.7);opacity:.55}
+#stage.focus .chev{opacity:.3}
+.blob .x{position:absolute;right:22px;top:18px;width:30px;height:30px;border-radius:50%;border:0;font-size:18px;line-height:30px;opacity:0;transition:opacity .3s;background:rgba(0,0,0,.08);color:inherit;cursor:pointer;padding:0}
+.blob.open .x{opacity:1}
+
+/* 물결(ripple) */
+.ripple{position:absolute;border-radius:50%;pointer-events:none;z-index:19;border:3px solid var(--violet-l);
+  transform:translate(-50%,-50%) scale(0);opacity:.7;animation:ripple .9s ease-out forwards}
+@keyframes ripple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+
+/* ---- 각 영역 색 ---- */
+.b-problem{background:#fff;border:2px solid #d6dbf3}
+.b-question{background:var(--deep);color:#fff}
+.b-question .lab{color:#a9afff}
+.b-solution{background:var(--violet);color:#fff}
+.b-solution .lab{color:#dfe2ff}
+.b-features{background:#fff;border:2px solid var(--ink)}
+.b-edu{background:var(--mint);border:2px solid #c4d3ce}
+.b-expect{background:var(--lav);border:2px solid #cdd1f3}
+
+/* 문제 */
+.stat{display:flex;align-items:baseline;gap:12px;margin:2px 0 6px}
+.stat b{font-size:64px;font-weight:900;letter-spacing:-.05em;color:var(--violet);line-height:1}
+.stat span{font-size:18px;font-weight:700;line-height:1.35}
+.stat small{display:block;font-size:12.5px;font-weight:500;color:#6b7c7b}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.chips span{font-size:13px;padding:3px 10px;border-radius:20px;background:var(--lav);color:var(--violet-d);font-weight:700}
+.dots li{position:relative;padding-left:16px;margin:7px 0}
+.dots li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--violet-l)}
+.b-question .dots li::before,.b-solution .dots li::before{background:#fff}
+
+/* 질문 */
+.quote{font-size:26px;line-height:1.38;font-weight:800;letter-spacing:-.04em}
+.quote em{font-style:normal;color:#a9afff}
+.pair{display:flex;gap:8px;margin-top:14px}
+.pair span{font-size:14px;font-weight:700;border:1.5px solid rgba(255,255,255,.4);border-radius:20px;padding:3px 12px}
+.qa{margin-top:16px;display:grid;gap:10px}
+.qa div{background:rgba(255,255,255,.07);border-radius:14px;padding:10px 14px}
+.qa b{color:#c9ccff}
+
+/* 해결 */
+.sol{display:grid;gap:9px;margin-top:2px}
+.sol div{display:flex;gap:12px;align-items:flex-start}
+.sol i{flex:none;font-style:normal;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--violet);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
+.sol b{font-size:19px;display:block;line-height:1.2}
+.sol span{font-size:14.5px;opacity:.88;line-height:1.4}
+.sol .more{font-size:14.5px}
+.lmapdef{margin-top:14px;background:rgba(255,255,255,.14);border-radius:16px;padding:12px 16px;font-size:15.5px;line-height:1.55}
+.lmapdef b{color:#fff;background:rgba(0,0,0,.18);padding:0 6px;border-radius:6px}
+.b-solution .sol-detail{display:none}
+.blob.open .sol b{font-size:23px}
+.blob.open .sol span{font-size:17px}
+.blob.open .sol{gap:14px}
+.blob.open .lmapdef{font-size:18px}
+.blob.open .eff p{font-size:18px}
+.blob.open .quote{font-size:30px}
+.b-edu .in,.b-expect .in{justify-content:center}
+.blob.open .in{justify-content:flex-start}
+.b-solution.open .sol-detail{display:block;margin-top:2px}
+
+/* 기능 */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:4px;flex:1;min-height:0}
+.feat figure{margin:0;display:flex;gap:12px;align-items:flex-start;min-height:0}
+.feat .shot{flex:none;width:190px;height:118px;border-radius:10px;background:#0b1020 center/cover no-repeat;box-shadow:0 6px 16px -8px rgba(0,0,0,.5);transition:width .7s var(--ease-drop),height .7s var(--ease-drop)}
+.feat figcaption b{display:block;font-size:17px;letter-spacing:-.03em;line-height:1.25}
+.feat figcaption span{font-size:14px;color:#4b5f5e;line-height:1.4;display:block;margin-top:3px}
+.feat .num{font-size:12px;font-weight:800;color:var(--violet);letter-spacing:.1em}
+.feat .fx{display:none}
+.b-features.open .feat{gap:20px 28px}
+.b-features.open .feat figure{flex-direction:column}
+.b-features.open .feat .shot{width:100%;height:205px}
+.b-features.open .feat .fx{display:block;font-size:14.5px;color:#2c4446;margin-top:4px;line-height:1.5}
+.b-features.open .feat figcaption span.brief{display:none}
+.tagnote{font-size:13px;color:#7b8a89;font-weight:500;display:inline!important}
+
+/* 효과 */
+.eff{display:grid;gap:12px}
+.eff h3{font-size:20px;letter-spacing:-.04em;display:flex;align-items:center;gap:8px}
+.eff h3 i{font-style:normal;font-size:12px;font-weight:800;background:var(--ink);color:#fff;border-radius:10px;padding:2px 8px}
+.blob.open .eff h3{font-size:24px}
+.eff p{font-size:15.5px;line-height:1.45;margin-top:3px;color:#2c4446}
+.eff .more p{margin-top:6px}
+.motto{display:inline-block;margin-top:12px;font-weight:800;font-size:16px;color:#fff;background:var(--violet);border-radius:30px;padding:5px 16px}
+
+/* 기대/차별 */
+.two{display:grid;gap:12px}
+.two h3{font-size:19px;letter-spacing:-.04em;color:var(--violet-d);margin-bottom:4px}
+.who{font-size:15px;line-height:1.45}
+.blob.open .who{font-size:17.5px;line-height:1.55}
+.blob.open .who b{font-size:14px}
+.who b{display:inline-block;font-size:12.5px;background:#fff;border:1px solid #cdd1f3;border-radius:10px;padding:0 8px;margin-right:4px;color:var(--ink)}
+.who p{margin:4px 0}
+.b-expect .more{font-size:14.5px}
+
+.back{position:absolute;right:14px;bottom:8px;font-size:12px;color:#9aa8a6;text-decoration:none;z-index:30;opacity:.5}
+.back:hover{opacity:1}
+@media (prefers-reduced-motion:reduce){.blob{animation:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <header class="band">
+    <div class="arrow">→</div>
+    <div class="titles">
+      <h1><b>A</b>l<b>G</b>o<b>D</b>o</h1>
+      <div class="sub">
+        <div class="s1">아주대 학생 맞춤형 선제적 학습 관리 에이전트</div>
+        <div class="s2">선제적으로 찾아주되, <em>결정은 학생이.</em></div>
+      </div>
+      <div class="meta">미래변화의 탐색: 기술, 사회, 그리고 교육 · Team 4 · 갤러리워크</div>
+      <div class="hint"><i></i>각 원에 마우스를 올리면 자세한 내용이 열립니다</div>
+    </div>
+    <div class="hero" role="img" aria-label="교육 에이전트 일러스트"><span>교육 에이전트 AlGoDo</span></div>
+  </header>
+
+  <!-- 2행: 문제 → 질문 → 해결 -->
+  <section class="blob b-problem" tabindex="0" data-n="52,232,560,352" data-e="40,222,880,525"
+    style="--r:58% 42% 47% 53% / 52% 46% 54% 48%;--r2:46% 54% 56% 44% / 58% 44% 56% 42%;--r3:52% 48% 42% 58% / 47% 55% 45% 53%;--d:-2s;--pad:15% 13% 11% 14%">
+    <button class="x" aria-label="닫기">×</button>
+    <div class="in">
+      <div class="lab">01 · 문제 선정 배경</div>
+      <h2>왜 기회를 놓칠까?</h2>
+      <div class="stat"><b>120개</b><span>공지 게시판이 94개 기관에<br>흩어져 있습니다<small>2026년 11월 직접 조사한 교내 공지 게시판 수</small></span></div>
+      <p class="core">어떤 정보를 아느냐에 따라 학습 기회가 달라집니다.</p>
+      <div class="more">
+        <ul class="dots">
+          <li>아주대에는 특강, 비교과 활동, 진로 지원 프로그램이 다양하게 열립니다.</li>
+          <li>하지만 공지가 학교 포털·학과 홈페이지·센터 게시판 등에 흩어져 있어, 학생이 여러 곳을 직접 확인해야 합니다.</li>
+          <li>같은 학교에 다녀도 어떤 정보를 아느냐에 따라 학습 기회가 달라지고, <b>정보·지식 격차</b>가 벌어집니다.</li>
+        </ul>
+        <div class="chips"><span>학과·학부 약 50</span><span>센터 약 25</span><span>단과대 12</span><span>대학원 11</span><span>사업단 7</span><span>본부</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="chev" style="left:612px;top:375px"><svg viewBox="0 0 54 62"><path d="M4 4h22l24 27-24 27H4l24-27z" fill="currentColor"/></svg></div>
+
+  <section class="blob b-question" tabindex="0" data-n="672,218,610,380" data-e="560,214,840,500"
+    style="--r:50% 50% 46% 54% / 56% 50% 50% 44%;--r2:56% 44% 52% 48% / 48% 56% 44% 52%;--r3:45% 55% 50% 50% / 52% 46% 54% 48%;--d:-5s;--pad:15% 12% 12% 13%">
+    <button class="x" aria-label="닫기">×</button>
+    <div class="in">
+      <div class="lab">02 · 핵심 탐구 질문</div>
+      <p class="quote">프로그램을 놓치는 건<br><em>학생 개인의 노력 부족</em><br>때문만일까?</p>
+      <div class="pair"><span>찾기의 문제</span><span>고르기의 문제</span></div>
+      <div class="more">
+        <div class="qa">
+          <div><b>홍보가 부족한 탓일까?</b><br>아니면 공지가 여러 곳에 흩어져 있고, 포털 공지의 가독성도 낮아서 학생들이 프로그램을 놓치는 것은 아닐까?</div>
+          <div><b>또 하나의 문제</b><br>공지를 찾았다고 끝이 아닙니다. 여러 활동 중 지금 내가 참여할 수 있는 활동인지, 나에게 맞는 것은 무엇인지 비교하고 골라야 합니다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="chev" style="left:1290px;top:375px"><svg viewBox="0 0 54 62"><path d="M4 4h22l24 27-24 27H4l24-27z" fill="currentColor"/></svg></div>
+
+  <section class="blob b-solution" tabindex="0" data-n="1346,232,540,356" data-e="996,214,890,530"
+    style="--r:46% 54% 50% 50% / 50% 46% 54% 50%;--r2:54% 46% 44% 56% / 46% 54% 48% 52%;--r3:50% 50% 56% 44% / 55% 49% 51% 45%;--d:-8s;--pad:14% 11% 10% 15%">
+    <button class="x" aria-label="닫기">×</button>
+    <div class="in">
+      <div class="lab">03 · 해결 방안</div>
+      <h2>찾기는 쉽게, 선택은 직접</h2>
+      <div class="sol">
+        <div><i>1</i><p><b>통합 공지</b><span>흩어진 공지를 한 화면에</span><span class="sol-detail">학과·분야·지원 대상·마감일로 골라 봅니다.</span></p></div>
+        <div><i>2</i><p><b>L-Map 내 배움 지도</b><span>자료만 올리면 자동으로 기록·연결</span><span class="sol-detail">관심사, 해 본 활동, 활동에서 배운 점을 자동으로 기록하고 연결합니다. 언제든 직접 수정할 수 있습니다.</span></p></div>
+        <div><i>3</i><p><b>이유를 보여 주는 추천</b><span>관심 분야 + 새로운 분야</span><span class="sol-detail">기록을 바탕으로 관심 분야와 새로운 분야의 공지를 함께 보여 주고, 왜 추천되었는지 확인할 수 있습니다.</span></p></div>
+      </div>
+      <div class="more">
+        <p class="lmapdef"><b>L-Map</b>은 '내가 무엇에 관심이 있고, 어떤 경험을 했고, 그 경험이 다음 관심으로 어떻게 이어졌는지'를 연결한 개인 배움 지도입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3행: 기능 · 교육적 효과 · 기대효과/차별성 -->
+  <section class="blob b-features" tabindex="0" data-n="36,620,850,444" data-e="36,300,1190,764"
+    style="--r:24% 32% 26% 34% / 34% 28% 38% 32%;--r2:30% 26% 32% 26% / 28% 36% 30% 38%;--r3:26% 34% 24% 30% / 38% 30% 34% 28%;--d:-3s;--pad:9% 7% 8% 8%;--ro:60px 90px 70px 100px / 80px 60px 90px 70px;--pado:40px 56px 30px 60px">
+    <button class="x" aria-label="닫기">×</button>
+    <div class="in">
+      <div class="lab">04 · 주요 기능</div>
+      <div class="feat">
+        <figure>
+          <div class="shot" style="background-image:url(img/tagging.jpg);background-position:left top"></div>
+          <figcaption><span class="num">01</span><b>공지 크롤링 · 자동 태깅 · 분류</b><span class="brief">게시판을 돌며 모은 공지에 분야 태그를 자동으로</span>
+            <p class="fx">교내 게시판의 공지를 자동으로 모으고, 분야·지원 대상·마감일 태그를 붙여 분류합니다. 규칙으로 먼저 분류하고 애매한 공지만 AI가 보강해 비용을 아낍니다.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="shot" style="background-image:url(img/grouping.jpg);background-position:left top"></div>
+          <figcaption><span class="num">02</span><b>중복 공지 · 재공지 묶기</b><span class="brief">같은 공지는 하나로, 재공지는 시간순으로</span>
+            <p class="fx">여러 학과에 똑같이 올라온 공지는 하나로 묶고, 수정·재공지는 최초 공지부터 최근 공지까지 시간순으로 정리합니다.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="shot" style="background-image:url(img/lmap.jpg);background-position:center 40%"></div>
+          <figcaption><span class="num">03</span><b>L-Map 기반 개인 맞춤 그래프</b><span class="brief">영역 → 분야 → 과목·동아리·주제</span>
+            <p class="fx">학습 폴더 이름, 웹 방문 기록, 관심 키워드에서 관심사를 뽑아 그래프로 잇고, 노란 마름모로 연결된 교내 활동을 보여 줍니다.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="shot" style="background-image:url(img/insight.jpg);background-position:left top"></div>
+          <figcaption><span class="num">04</span><b>L-Map 기반 인사이트 <span class="tagnote">(예시 화면)</span></b><span class="brief">관심사로 매일 쓰는 A4 1~3장 칼럼</span>
+            <p class="fx">L-Map의 관심사를 바탕으로 매일 A4 1~3장 분량의 인사이트를 만들어, 관심이 교실 밖으로 이어지게 돕습니다.</p></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="blob b-edu" tabindex="0" data-n="912,640,470,416" data-e="700,452,800,610"
+    style="--r:54% 46% 50% 50% / 46% 54% 46% 54%;--r2:47% 53% 56% 44% / 53% 47% 53% 47%;--r3:51% 49% 45% 55% / 49% 52% 48% 51%;--d:-6s;--pad:15% 13% 11% 14%">
+    <button class="x" aria-label="닫기">×</button>
+    <div class="in">
+      <div class="lab">05 · 교육적 효과</div>
+      <div class="eff">
+        <div><h3><i>격차</i>교육 격차 감소</h3><p>누구나 같은 교내 기회에 닿도록</p>
+          <div class="more"><p>아주대가 제공하는 각종 활동 정보를 상세하고 간편하게 정리해 정보·지식 격차를 줄입니다. 학교가 기본 제공하는 <b>AjouLLM 크레딧</b>만으로 누구나 무료로 이용할 수 있습니다.</p></div></div>
+        <div><h3><i>주체</i>선제적 학습 에이전트</h3><p>'사고의 외주화'를 경계합니다</p>
+          <div class="more"><p>AI와 추천 알고리즘이 보편화되는 환경에서, 기술이 학생의 선택을 대신 결정해 버리는 '사고의 외주화'를 경계합니다. 기술의 효율성으로 부차적인 시간 낭비를 줄이고, 학생이 주체적으로 판단하고 성찰할 수 있는 환경을 직접 설계했습니다.</p></div></div>
+      </div>
+      <div class="more"><span class="motto">선제적으로 찾아주되, 결정은 학생이.</span></div>
+    </div>
+  </section>
+
+  <section class="blob b-expect" tabindex="0" data-n="1408,628,478,432" data-e="1046,420,840,640"
+    style="--r:48% 52% 55% 45% / 52% 48% 52% 48%;--r2:55% 45% 47% 53% / 46% 54% 46% 54%;--r3:50% 50% 50% 50% / 55% 45% 55% 45%;--d:-9s;--pad:14% 13% 11% 13%">
+    <button class="x" aria-label="닫기">×</button>
+    <div class="in">
+      <div class="lab">06 · 기대 효과 · 차별성</div>
+      <div class="two">
+        <div>
+          <h3>기대 효과</h3>
+          <div class="who">
+            <p><b>아주대 학생</b><span class="short">정보 접근성 향상 · 주체적 학습 설계</span><span class="long">정보 접근성 향상 및 개인의 관심사에 기반한 주체적인 학습·진로 설계 가능</span></p>
+            <p><b>대학·교육 담당자</b><span class="short">참여 확대 · 홍보 부담 절감</span><span class="long">비교과 프로그램 참여 기회 확대 및 학생 성장 과정 파악, 각종 활동의 홍보 부담 절감, 다른 대학으로도 시스템 확장 가능</span></p>
+          </div>
+        </div>
+        <div>
+          <h3>차별성</h3>
+          <div class="who">
+            <p><b>L-Map</b>가볍고 효율적인 개인 자료구조</p>
+            <p><b>비용</b>저렴한 토큰 비용으로 새 서비스</p>
+            <div class="more">
+              <p>개인을 파악하는 데이터가 과도하게 방대해지지 않도록 L-Map이라는 효율적인 그래프 자료구조를 도입했습니다.</p>
+              <p>그래프 형태의 데이터베이스를 쓰기 때문에 인사이트와 추천 활동 분류에 아주 적은 양의 토큰만 사용합니다. 기존에 없던 서비스를 학교의 AjouLLM 크레딧 안에서 운영할 수 있고, 외부 API를 쓰더라도 매우 적은 비용만 듭니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <a class="back" id="back" href="/">← 서비스로 돌아가기</a>
+</div>
+
+<script>
+(function () {
+  const stage = document.getElementById("stage");
+  const W = 1920, H = 1080;
+  function fit() {
+    const s = Math.min(innerWidth / W, innerHeight / H);
+    stage.style.transform = `scale(${s}) translate(-50%,-50%)`;
+  }
+  addEventListener("resize", fit); fit();
+  if (location.protocol === "file:") document.getElementById("back").remove();
+
+  const blobs = [...document.querySelectorAll(".blob")];
+  const geo = (el, key) => el.dataset[key].split(",").map(Number);
+  function place(el, open) {
+    const [x, y, w, h] = geo(el, open ? "e" : "n");
+    Object.assign(el.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
+  }
+  blobs.forEach((b) => place(b, false));
+
+  let pinned = null, timer = null;
+  function ripple(el) {
+    const [x, y, w, h] = geo(el, "n");
+    const r = document.createElement("div");
+    const d = Math.max(w, h) * 1.5;
+    r.className = "ripple";
+    Object.assign(r.style, { left: x + w / 2 + "px", top: y + h / 2 + "px", width: d + "px", height: d + "px" });
+    stage.appendChild(r); setTimeout(() => r.remove(), 1000);
+  }
+  function open(el) {
+    clearTimeout(timer);
+    if (el.classList.contains("open")) return;
+    blobs.forEach((b) => b !== el && close(b));
+    el.classList.add("open"); place(el, true); ripple(el);
+    stage.classList.add("focus");
+  }
+  function close(el) {
+    if (!el.classList.contains("open")) return;
+    el.classList.remove("open"); place(el, false);
+    if (!blobs.some((b) => b.classList.contains("open"))) stage.classList.remove("focus");
+  }
+  blobs.forEach((el) => {
+    el.addEventListener("mouseenter", () => { if (!pinned || pinned === el) open(el); });
+    el.addEventListener("mouseleave", () => { if (pinned) return; timer = setTimeout(() => close(el), 120); });
+    el.addEventListener("click", (e) => {
+      if (e.target.closest(".x")) { pinned = null; close(el); e.stopPropagation(); return; }
+      pinned = el; open(el);  // 터치스크린: 누르면 열린 채로 고정
+    });
+    el.addEventListener("focus", () => open(el));
+    el.addEventListener("blur", () => { if (!pinned) close(el); });
+  });
+  stage.addEventListener("click", (e) => { if (!e.target.closest(".blob")) { pinned = null; blobs.forEach(close); } });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") { pinned = null; blobs.forEach(close); } });
+})();
+</script>
+</body>
+</html>
