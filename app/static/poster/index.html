@@ -5,121 +5,126 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base href="/static/poster/">
 <title>AlGoDo · 갤러리워크 포스터</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--ink:#1b3032;--deep:#192b2e;--paper:#f8f9f6;--violet:#535bbd;--violet-d:#464da9;--violet-l:#666de0;--lav:#eceefb;--mint:#e5eeea}
+/* Pretendard (SIL OFL 1.1) — 포스터에 쓰는 글자만 남긴 내장 글꼴: scripts/build_poster_font.py */
+@font-face{font-family:"AlGoDo Pretendard";font-weight:400;font-display:block;src:url(fonts/pretendard-400.woff2) format("woff2")}
+@font-face{font-family:"AlGoDo Pretendard";font-weight:500;font-display:block;src:url(fonts/pretendard-500.woff2) format("woff2")}
+@font-face{font-family:"AlGoDo Pretendard";font-weight:700;font-display:block;src:url(fonts/pretendard-700.woff2) format("woff2")}
+@font-face{font-family:"AlGoDo Pretendard";font-weight:800;font-display:block;src:url(fonts/pretendard-800.woff2) format("woff2")}
+@font-face{font-family:"AlGoDo Pretendard";font-weight:900;font-display:block;src:url(fonts/pretendard-900.woff2) format("woff2")}
+:root{--ink:#14213a;--deep:#1B365D;--paper:#f4f6f9;--violet:#1B365D;--violet-d:#1B365D;--violet-l:#9db8dd;--mid:#2f5a94;--lav:#e6ecf4;--line:#d3dbe6;--muted:#5b6b80}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:#0f1d1f}
-body{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",system-ui,sans-serif;color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased}
+html,body{margin:0;height:100%;overflow:hidden;background:#0c1a2e}
+body{font-family:"AlGoDo Pretendard","Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",system-ui,sans-serif;color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul{margin:0}
 ul{padding:0;list-style:none}
 
 /* 1920x1080 고정 캔버스를 화면에 맞춰 비율 그대로 확대/축소 */
 #stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--paper);
-  background-image:radial-gradient(#dde3e0 1.2px,transparent 1.3px);background-size:24px 24px}
+  background-image:linear-gradient(#e6ebf1 1px,transparent 1px),linear-gradient(90deg,#e6ebf1 1px,transparent 1px);background-size:40px 40px}
 canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
 #base{z-index:1}
 #top{z-index:10}
 
 /* ---------- 제목 띠 ---------- */
-.band{position:absolute;left:22px;top:18px;width:1876px;height:168px;background:var(--deep);border-radius:26px 26px 64px 26px;display:flex;overflow:hidden;color:#fff;z-index:2}
+.band{position:absolute;left:22px;top:18px;width:1876px;height:168px;background:var(--deep);border-radius:4px;display:flex;overflow:hidden;color:#fff;z-index:2}
 .band .arrow{width:62px;background:var(--violet-l);display:flex;justify-content:center;padding-top:14px;font-size:36px;line-height:1;color:var(--deep)}
 .band .titles{flex:1;padding:20px 36px 0 36px;position:relative;display:flex;gap:34px}
-.band h1{font-family:Consolas,"Cascadia Mono","DejaVu Sans Mono",Menlo,monospace;font-size:112px;line-height:.95;letter-spacing:-.06em;font-weight:800}
+.band h1{font-size:118px;line-height:.95;letter-spacing:-.045em;font-weight:800;font-feature-settings:"cv05" 1}
 .band h1 b{color:var(--violet-l)}
 .band .sub{padding-top:12px}
 .band .s1{font-size:42px;font-weight:800;letter-spacing:-.045em;line-height:1.15}
-.band .s2{display:inline-block;margin-top:12px;font-size:30px;font-weight:800;letter-spacing:-.035em;color:var(--deep);background:#fff;border-radius:40px;padding:4px 24px 6px}
-.band .s2 em{font-style:normal;color:var(--violet)}
-.band .meta{position:absolute;left:40px;bottom:10px;font-size:16px;color:#9fb3b1}
-.band .hint{position:absolute;right:26px;bottom:10px;font-size:17px;color:#c9ccff;display:flex;align-items:center;gap:10px}
-.band .hint i{width:12px;height:12px;border-radius:50%;background:var(--violet-l);animation:ping 2.4s infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(102,109,224,.7)}80%,100%{box-shadow:0 0 0 14px rgba(102,109,224,0)}}
+.band .s2{display:inline-block;margin-top:12px;font-size:30px;font-weight:800;letter-spacing:-.035em;color:var(--deep);background:#fff;border-radius:4px;padding:4px 22px 6px}
+.band .s2 em{font-style:normal;color:var(--mid)}
+.band .meta{position:absolute;left:40px;bottom:10px;font-size:16px;color:#a9bbd3}
+.band .hint{position:absolute;right:26px;bottom:10px;font-size:17px;color:#d6e1f0;display:flex;align-items:center;gap:10px}
+.band .hint i{width:12px;height:12px;border-radius:2px;background:var(--violet-l);animation:ping 2.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(157,184,221,.8)}80%,100%{box-shadow:0 0 0 14px rgba(157,184,221,0)}}
 .band .hero{width:290px;position:relative;background:#0b1020 url(img/hero.jpg) center/cover}
-.band .hero span{position:absolute;left:0;right:0;bottom:0;background:var(--violet-l);color:#fff;font-size:15px;font-weight:700;padding:7px 36px 8px 12px;text-align:right}
+.band .hero span{position:absolute;left:0;right:0;bottom:0;background:var(--mid);color:#fff;font-size:15px;font-weight:700;padding:7px 36px 8px 12px;text-align:right}
 
 /* 흐름 표시 */
-.chev{position:absolute;z-index:3;width:50px;height:50px;border-radius:50%;background:var(--violet);color:#fff;display:flex;align-items:center;justify-content:center;
-  font-size:30px;font-weight:900;box-shadow:0 0 0 6px var(--paper)}
+.chev{position:absolute;z-index:3;width:44px;height:44px;border-radius:3px;background:var(--violet);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:30px;font-weight:900;box-shadow:0 0 0 5px var(--paper)}
 
 /* ---------- 패널 ---------- */
 .panel{position:absolute;z-index:2;cursor:pointer;outline:none}
 .panel.front{z-index:11}
 .panel .in{position:absolute;display:flex;flex-direction:column}
 .lab{font-size:16px;font-weight:800;letter-spacing:.12em;color:var(--violet);margin-bottom:6px}
-.panel h2{font-size:40px;line-height:1.15;letter-spacing:-.05em;font-weight:850;margin-bottom:10px}
+.panel h2{font-size:40px;line-height:1.15;letter-spacing:-.05em;font-weight:800;margin-bottom:10px}
 .core{font-size:22px;line-height:1.5}
 .more{display:none;font-size:22px;line-height:1.6;margin-top:14px}
 .panel.show .more{display:block}
 .panel.show .hide-open{display:none}
-.x{position:absolute;right:-10px;top:-10px;width:40px;height:40px;border-radius:50%;border:0;font-size:24px;background:rgba(0,0,0,.1);color:inherit;cursor:pointer;display:none}
+.x{position:absolute;right:-10px;top:-10px;width:40px;height:40px;border-radius:4px;border:0;font-size:24px;background:rgba(0,0,0,.1);color:inherit;cursor:pointer;display:none}
 .panel.show .x{display:block}
 .dark{color:#fff}
-.dark .lab{color:#b4b9ff}
+.dark .lab{color:#9db8dd}
 
 /* 문제 */
 .stat{display:flex;align-items:center;gap:16px;margin:4px 0 10px}
 .stat b{font-size:92px;font-weight:900;letter-spacing:-.06em;color:var(--violet);line-height:.9}
 .stat span{font-size:24px;font-weight:800;line-height:1.3;letter-spacing:-.03em}
-.stat small{display:block;font-size:15px;font-weight:500;color:#6b7c7b;letter-spacing:0}
+.stat small{display:block;font-size:15px;font-weight:500;color:var(--muted);letter-spacing:0}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.chips span{font-size:16px;padding:3px 12px;border-radius:20px;background:var(--lav);color:var(--violet-d);font-weight:700}
+.chips span{font-size:16px;padding:3px 12px;border-radius:3px;background:var(--lav);color:var(--violet-d);font-weight:700}
 .dots li{position:relative;padding-left:20px;margin:8px 0}
-.dots li::before{content:"";position:absolute;left:3px;top:.65em;width:8px;height:8px;border-radius:50%;background:var(--violet-l)}
+.dots li::before{content:"";position:absolute;left:3px;top:.65em;width:8px;height:8px;border-radius:0;background:var(--violet)}
 
 /* 질문 */
-.quote{font-size:40px;line-height:1.3;font-weight:850;letter-spacing:-.05em}
-.quote em{font-style:normal;color:#b4b9ff}
+.quote{font-size:40px;line-height:1.3;font-weight:800;letter-spacing:-.05em}
+.quote em{font-style:normal;color:#9db8dd}
 .pair{display:flex;gap:10px;margin:16px 0 14px}
-.pair span{font-size:18px;font-weight:700;border:1.5px solid rgba(255,255,255,.45);border-radius:20px;padding:3px 14px}
+.pair span{font-size:18px;font-weight:700;border:1.5px solid rgba(255,255,255,.45);border-radius:3px;padding:3px 14px}
 .qa{display:grid;gap:14px}
-.qa div{background:rgba(255,255,255,.08);border-radius:18px;padding:14px 20px}
-.qa b{color:#c9ccff}
+.qa div{background:rgba(255,255,255,.08);border-left:4px solid #9db8dd;border-radius:2px;padding:14px 20px}
+.qa b{color:#c9d7ec}
 
 /* 해결 */
 .sol{display:grid;gap:12px}
 .sol>div{display:flex;gap:14px;align-items:flex-start}
-.sol i{flex:none;font-style:normal;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--violet);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;margin-top:2px}
+.sol i{flex:none;font-style:normal;width:42px;height:42px;border-radius:3px;background:var(--violet);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;margin-top:2px}
 .sol b{font-size:26px;display:block;line-height:1.25;letter-spacing:-.03em}
 .sol span{font-size:20px;opacity:.9;line-height:1.4;display:block}
 .sol .det{display:none}
 .panel.show .sol .det{display:block;opacity:1}
-.lmapdef{background:rgba(255,255,255,.15);border-radius:18px;padding:14px 20px}
-.lmapdef b{background:rgba(0,0,0,.2);padding:0 8px;border-radius:8px}
+.lmapdef{background:var(--lav);border-left:4px solid var(--violet);border-radius:2px;padding:14px 20px}
+.lmapdef b{background:var(--violet);color:#fff;padding:0 8px;border-radius:2px}
 
 /* 기능 */
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:16px 22px;flex:1;min-height:0}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px;align-content:center;flex:1;min-height:0}
 .feat figure{margin:0;display:flex;gap:14px;align-items:flex-start;min-height:0}
-.shot{flex:none;width:186px;height:128px;border-radius:12px;background:#0b1020 center/cover no-repeat;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
+.shot{flex:none;width:212px;height:150px;border-radius:3px;background:#0b1020 center/cover no-repeat;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
 .feat figcaption .num{font-size:15px;font-weight:800;color:var(--violet);letter-spacing:.1em}
 .feat figcaption b{display:block;font-size:24px;letter-spacing:-.04em;line-height:1.22}
-.feat figcaption span.brief{font-size:19px;color:#425756;line-height:1.38;display:block;margin-top:4px}
-.feat .fx{display:none;font-size:19px;color:#2c4446;line-height:1.5;margin-top:4px}
+.feat figcaption span.brief{font-size:19px;color:var(--muted);line-height:1.38;display:block;margin-top:4px}
+.feat .fx{display:none;font-size:19px;color:#2a3a52;line-height:1.5;margin-top:4px}
 .panel.show .feat figure{flex-direction:column;gap:10px}
 .panel.show .shot{width:100%;height:230px}
 .panel.show .feat .fx{display:block}
 .panel.show .feat .brief{display:none}
-.tagnote{font-size:15px;color:#7b8a89;font-weight:500}
+.tagnote{font-size:15px;color:var(--muted);font-weight:500}
 
 /* 효과 */
 .eff{display:grid;gap:16px}
 .eff h3{font-size:28px;letter-spacing:-.045em;display:flex;align-items:center;gap:10px;line-height:1.2}
-.eff h3 i{font-style:normal;font-size:15px;font-weight:800;background:var(--ink);color:#fff;border-radius:12px;padding:3px 10px}
-.eff p{font-size:21px;line-height:1.45;margin-top:4px;color:#2c4446}
-.motto{display:inline-block;margin-top:16px;font-weight:800;font-size:21px;color:#fff;background:var(--violet);border-radius:30px;padding:6px 20px;align-self:flex-start}
+.eff h3 i{font-style:normal;font-size:15px;font-weight:800;background:var(--violet);color:#fff;border-radius:2px;padding:3px 10px}
+.eff p{font-size:21px;line-height:1.45;margin-top:4px;color:#2a3a52}
+.motto{display:inline-block;margin-top:16px;font-weight:800;font-size:21px;color:#fff;background:var(--violet);border-radius:3px;padding:6px 20px;align-self:flex-start}
 
 /* 기대/차별 */
 .two{display:grid;gap:14px}
 .two h3{font-size:28px;letter-spacing:-.045em;color:var(--violet-d);margin-bottom:6px}
 .who p{font-size:20px;line-height:1.42;margin:6px 0}
-.who b{display:inline-block;font-size:15px;background:#fff;border:1px solid #c9cdf1;border-radius:12px;padding:1px 10px;margin-right:6px;color:var(--ink);vertical-align:2px}
+.who b{display:inline-block;font-size:15px;background:#fff;border:1px solid var(--line);border-radius:2px;padding:1px 10px;margin-right:6px;color:var(--ink);vertical-align:2px}
 .panel[data-k=expect]:not(.show) .who p{font-size:22px}
 .panel[data-k=expect]:not(.show) .two{gap:20px}
 .long{display:none}
 .panel.show .long{display:inline}
 .panel.show .short{display:none}
 
-.back{position:absolute;right:14px;bottom:4px;font-size:13px;color:#9aa8a6;text-decoration:none;z-index:30;opacity:.45}
+.back{position:absolute;right:14px;bottom:4px;font-size:13px;color:#8796ab;text-decoration:none;z-index:30;opacity:.45}
 .back:hover{opacity:1}
 /* 열렸을 때는 더 크게 */
 .panel.show .more{font-size:25px}
@@ -202,7 +207,7 @@ canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:
   </section>
 
   <!-- 03 해결 -->
-  <section class="panel dark" tabindex="0" data-k="solution" data-n="1300,202,598,400" data-e="832,160,1080,900">
+  <section class="panel" tabindex="0" data-k="solution" data-n="1300,202,598,400" data-e="832,160,1080,900">
     <div class="in">
       <button class="x" aria-label="닫기">×</button>
       <div class="lab">03 · 해결 방안</div>
@@ -312,12 +317,12 @@ canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:
 
   // 패널별 색
   const STYLE = {
-    problem:  { fill: ["#ffffff", "#eef0fc"], line: "#cfd4f2", glow: "#666de0" },
-    question: { fill: ["#2a4245", "#132225"], line: "#3c5558", glow: "#8f95ff" },
-    solution: { fill: ["#6e75da", "#454dae"], line: "#7d84e3", glow: "#c3c7ff" },
-    features: { fill: ["#ffffff", "#f1f4f3"], line: "#1b3032", glow: "#535bbd" },
-    edu:      { fill: ["#f0f6f3", "#dae7e1"], line: "#bcd0c8", glow: "#2f8f7a" },
-    expect:   { fill: ["#f3f4fd", "#e0e3fa"], line: "#c9cdf1", glow: "#666de0" },
+    problem:  { fill: ["#ffffff", "#f3f6fa"], line: "#d3dbe6", glow: "#1B365D", bar: "#1B365D" },
+    question: { fill: ["#21406c", "#162c4d"], line: "#1B365D", glow: "#9db8dd", bar: "#9db8dd" },
+    solution: { fill: ["#ffffff", "#f3f6fa"], line: "#d3dbe6", glow: "#1B365D", bar: "#1B365D" },
+    features: { fill: ["#ffffff", "#f3f6fa"], line: "#d3dbe6", glow: "#1B365D", bar: "#1B365D" },
+    edu:      { fill: ["#eef2f8", "#e3e9f2"], line: "#d3dbe6", glow: "#1B365D", bar: "#1B365D" },
+    expect:   { fill: ["#eef2f8", "#e3e9f2"], line: "#d3dbe6", glow: "#1B365D", bar: "#1B365D" },
   };
 
   const panels = [...document.querySelectorAll(".panel")].map((el, i) => {
@@ -335,8 +340,10 @@ canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:
     const q = P.p, r = rectOf(P);
     const cx = r[0] + r[2] / 2, cy = r[1] + r[3] / 2;
     const a = r[2] / 2 * grow, b = r[3] / 2 * grow;
-    const ex = lerp(9, P.ex, clamp(q, 0, 1.1));              // 9: 사각형에 가까움, 2.35: 둥근 물방울
-    const amp = 1.6 + clamp(q, 0, 1) * 10 + P.energy * 48;   // 일렁임 크기
+    const tr = 1 - clamp(q / 0.6, 0, 1);
+    const ex = P.ex + (60 - P.ex) * tr * tr * tr;            // 60: 각진 사각형 → 2.35: 둥근 물방울 (빠르게 둥글어짐)
+    const ramp = clamp((q - 0.25) / 0.5, 0, 1), soft = ramp * ramp * (3 - 2 * ramp);
+    const amp = clamp(q, 0, 1) * 10 + P.energy * 44 * soft;   // 일렁임: 평소 0, 둥글어진 뒤에만 크게
     const pts = [], N = 160, s = P.seed + phase;
     for (let j = 0; j < N; j++) {
       const th = (j / N) * Math.PI * 2, c = Math.cos(th), sn = Math.sin(th);
@@ -356,9 +363,19 @@ canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:
     ctx.closePath();
   }
   function drawBlob(ctx, P, t) {
-    const st = STYLE[P.k], S = shape(P, t), q = clamp(P.p, 0, 1);
+    const st = STYLE[P.k];
+    if (!P.target && Math.abs(P.p) < 0.002 && !P.rings.length) {
+      // 평소: 각진 사각형 + 위쪽 강조선
+      const [x, y, w, h] = P.n;
+      ctx.save(); ctx.shadowColor = "rgba(20,33,58,.10)"; ctx.shadowBlur = 14; ctx.shadowOffsetY = 4;
+      ctx.fillStyle = st.fill[0]; ctx.fillRect(x, y, w, h); ctx.restore();
+      ctx.lineWidth = 1; ctx.strokeStyle = st.line; ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+      ctx.fillStyle = st.bar; ctx.fillRect(x, y, w, 5);
+      return;
+    }
+    const S = shape(P, t), q = clamp(P.p, 0, 1);
     ctx.save();
-    ctx.shadowColor = "rgba(15,29,31," + (0.14 + q * 0.3) + ")"; ctx.shadowBlur = 22 + q * 70; ctx.shadowOffsetY = 8 + q * 22;
+    ctx.shadowColor = "rgba(20,33,58," + (0.1 + q * 0.32) + ")"; ctx.shadowBlur = 14 + q * 70; ctx.shadowOffsetY = 4 + q * 22;
     const g = ctx.createRadialGradient(S.cx - S.a * 0.35, S.cy - S.b * 0.45, 10, S.cx, S.cy, Math.max(S.a, S.b) * 1.15);
     g.addColorStop(0, st.fill[0]); g.addColorStop(1, st.fill[1]);
     path(ctx, S.pts); ctx.fillStyle = g; ctx.fill(); ctx.restore();
@@ -409,7 +426,7 @@ canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:
       layout(P);
     }
     bctx.clearRect(0, 0, W, H); tctx.clearRect(0, 0, W, H);
-    for (const P of panels) if (P !== active) drawBlob(bctx, P, t);
+    for (const P of panels) { P.rings = P.rings.filter((r) => t - r < 1.8); if (P !== active) drawBlob(bctx, P, t); }
     let veil = 0;
     if (active) {
       veil = clamp(active.p, 0, 1) * 0.6;
