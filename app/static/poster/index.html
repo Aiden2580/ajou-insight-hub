@@ -27,14 +27,14 @@ canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:
 #top{z-index:10}
 
 /* ---------- 제목 띠 ---------- */
-.band{position:absolute;left:22px;top:18px;width:1876px;height:168px;background:var(--deep);border-radius:4px;display:flex;overflow:hidden;color:#fff;z-index:2}
+.band{position:absolute;left:22px;top:18px;width:1876px;height:148px;background:var(--deep);border-radius:4px;display:flex;overflow:hidden;color:#fff;z-index:2}
 .band .arrow{width:62px;background:var(--violet-l);display:flex;justify-content:center;padding-top:14px;font-size:36px;line-height:1;color:var(--deep)}
-.band .titles{flex:1;padding:20px 36px 0 36px;position:relative;display:flex;gap:34px}
-.band h1{font-size:118px;line-height:.95;letter-spacing:-.045em;font-weight:800;font-feature-settings:"cv05" 1}
+.band .titles{flex:1;padding:16px 36px 0 36px;position:relative;display:flex;gap:34px}
+.band h1{font-size:104px;line-height:.95;letter-spacing:-.045em;font-weight:800;font-feature-settings:"cv05" 1}
 .band h1 b{color:var(--violet-l)}
-.band .sub{padding-top:12px}
-.band .s1{font-size:42px;font-weight:800;letter-spacing:-.045em;line-height:1.15}
-.band .s2{display:inline-block;margin-top:12px;font-size:30px;font-weight:800;letter-spacing:-.035em;color:var(--deep);background:#fff;border-radius:4px;padding:4px 22px 6px}
+.band .sub{padding-top:8px}
+.band .s1{font-size:38px;font-weight:800;letter-spacing:-.045em;line-height:1.15}
+.band .s2{display:inline-block;margin-top:10px;font-size:27px;font-weight:800;letter-spacing:-.035em;color:var(--deep);background:#fff;border-radius:4px;padding:4px 22px 6px}
 .band .s2 em{font-style:normal;color:var(--mid)}
 .band .meta{position:absolute;left:40px;bottom:10px;font-size:16px;color:#a9bbd3}
 .band .hint{position:absolute;right:26px;bottom:10px;font-size:17px;color:#d6e1f0;display:flex;align-items:center;gap:10px}
@@ -51,8 +51,8 @@ canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:
 .panel{position:absolute;z-index:2;cursor:pointer;outline:none}
 .panel.front{z-index:11}
 .panel .in{position:absolute;display:flex;flex-direction:column}
-.lab{font-size:16px;font-weight:800;letter-spacing:.12em;color:var(--violet);margin-bottom:6px}
-.panel h2{font-size:40px;line-height:1.15;letter-spacing:-.05em;font-weight:800;margin-bottom:10px}
+.lab{font-size:15px;font-weight:800;letter-spacing:.12em;color:var(--violet);margin-bottom:6px}
+.panel h2{font-size:36px;line-height:1.15;letter-spacing:-.05em;font-weight:800;margin-bottom:10px}
 .core{font-size:22px;line-height:1.5}
 .more{display:none;font-size:22px;line-height:1.6;margin-top:14px}
 .panel.show .more{display:block}
@@ -64,8 +64,8 @@ canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:
 
 /* 문제 */
 .stat{display:flex;align-items:center;gap:16px;margin:4px 0 10px}
-.stat b{font-size:92px;font-weight:900;letter-spacing:-.06em;color:var(--violet);line-height:.9}
-.stat span{font-size:24px;font-weight:800;line-height:1.3;letter-spacing:-.03em}
+.stat b{font-size:80px;font-weight:900;letter-spacing:-.06em;color:var(--violet);line-height:.9}
+.stat span{font-size:22px;font-weight:800;line-height:1.3;letter-spacing:-.03em}
 .stat small{display:block;font-size:15px;font-weight:500;color:var(--muted);letter-spacing:0}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 .chips span{font-size:16px;padding:3px 12px;border-radius:3px;background:var(--lav);color:var(--violet-d);font-weight:700}
@@ -73,31 +73,38 @@ canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:
 .dots li::before{content:"";position:absolute;left:3px;top:.65em;width:8px;height:8px;border-radius:0;background:var(--violet)}
 
 /* 질문 */
-.quote{font-size:40px;line-height:1.3;font-weight:800;letter-spacing:-.05em}
+.quote{font-size:38px;line-height:1.3;font-weight:800;letter-spacing:-.05em}
 .quote em{font-style:normal;color:#9db8dd}
-.pair{display:flex;gap:10px;margin:16px 0 14px}
-.pair span{font-size:18px;font-weight:700;border:1.5px solid rgba(255,255,255,.45);border-radius:3px;padding:3px 14px}
+.pair{display:flex;gap:8px;margin:16px 0 10px;flex-wrap:wrap}
+.pair span{font-size:17px;font-weight:700;border:1.5px solid rgba(255,255,255,.45);border-radius:3px;padding:3px 14px}
 .qa{display:grid;gap:14px}
 .qa div{background:rgba(255,255,255,.08);border-left:4px solid #9db8dd;border-radius:2px;padding:14px 20px}
 .qa b{color:#c9d7ec}
+.panel.show .qa{font-size:22px;line-height:1.5;gap:10px}
+.panel.show .qa div{padding:10px 18px}
+.panel.show .quote{font-size:40px}
 
 /* 해결 */
-.sol{display:grid;gap:12px}
-.sol>div{display:flex;gap:14px;align-items:flex-start}
-.sol i{flex:none;font-style:normal;width:42px;height:42px;border-radius:3px;background:var(--violet);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;margin-top:2px}
-.sol b{font-size:26px;display:block;line-height:1.25;letter-spacing:-.03em}
-.sol span{font-size:20px;opacity:.9;line-height:1.4;display:block}
+.sol{display:grid;gap:8px}
+.sol>div{display:flex;gap:12px;align-items:center}
+.sol p b,.sol p span:not(.det){display:inline}
+.sol p span:not(.det){margin-left:10px}
+.panel.show .sol p b,.panel.show .sol p span{display:block;margin-left:0}
+.panel.show .sol>div{align-items:flex-start}
+.sol i{flex:none;font-style:normal;width:36px;height:36px;border-radius:3px;background:var(--violet);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;margin-top:2px}
+.sol b{font-size:23px;display:block;line-height:1.25;letter-spacing:-.03em}
+.sol span{font-size:19px;opacity:.9;line-height:1.4;display:block}
 .sol .det{display:none}
 .panel.show .sol .det{display:block;opacity:1}
 .lmapdef{background:var(--lav);border-left:4px solid var(--violet);border-radius:2px;padding:14px 20px}
 .lmapdef b{background:var(--violet);color:#fff;padding:0 8px;border-radius:2px}
 
 /* 기능 */
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px;align-content:center;flex:1;min-height:0}
-.feat figure{margin:0;display:flex;gap:14px;align-items:flex-start;min-height:0}
-.shot{flex:none;width:212px;height:150px;border-radius:3px;background:#0b1020 center/cover no-repeat;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;align-content:center;flex:1;min-height:0}
+.feat figure{margin:0;display:flex;flex-direction:column;gap:8px;min-height:0}
+.shot{flex:none;width:100%;height:128px;border-radius:3px;background:#0b1020 center/cover no-repeat;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
 .feat figcaption .num{font-size:15px;font-weight:800;color:var(--violet);letter-spacing:.1em}
-.feat figcaption b{display:block;font-size:24px;letter-spacing:-.04em;line-height:1.22}
+.feat figcaption b{display:block;font-size:21px;letter-spacing:-.04em;line-height:1.22}
 .feat figcaption span.brief{font-size:19px;color:var(--muted);line-height:1.38;display:block;margin-top:4px}
 .feat .fx{display:none;font-size:19px;color:#2a3a52;line-height:1.5;margin-top:4px}
 .panel.show .feat figure{flex-direction:column;gap:10px}
@@ -107,8 +114,8 @@ canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:
 .tagnote{font-size:15px;color:var(--muted);font-weight:500}
 
 /* 효과 */
-.eff{display:grid;gap:16px}
-.eff h3{font-size:28px;letter-spacing:-.045em;display:flex;align-items:center;gap:10px;line-height:1.2}
+.eff{display:grid;gap:12px}
+.eff h3{font-size:25px;letter-spacing:-.045em;display:flex;align-items:center;gap:10px;line-height:1.2}
 .eff h3 i{font-style:normal;font-size:15px;font-weight:800;background:var(--violet);color:#fff;border-radius:2px;padding:3px 10px}
 .eff p{font-size:21px;line-height:1.45;margin-top:4px;color:#2a3a52}
 .motto{display:inline-block;margin-top:16px;font-weight:800;font-size:21px;color:#fff;background:var(--violet);border-radius:3px;padding:6px 20px;align-self:flex-start}
@@ -116,10 +123,11 @@ canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:
 /* 기대/차별 */
 .two{display:grid;gap:14px}
 .two h3{font-size:28px;letter-spacing:-.045em;color:var(--violet-d);margin-bottom:6px}
-.who p{font-size:20px;line-height:1.42;margin:6px 0}
-.who b{display:inline-block;font-size:15px;background:#fff;border:1px solid var(--line);border-radius:2px;padding:1px 10px;margin-right:6px;color:var(--ink);vertical-align:2px}
-.panel[data-k=expect]:not(.show) .who p{font-size:22px}
-.panel[data-k=expect]:not(.show) .two{gap:20px}
+.who{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.subh{font-size:14px;font-weight:800;color:var(--muted);letter-spacing:.08em;margin-bottom:6px}
+.panel.show .subh{font-size:17px}
+.who p{font-size:19.5px;line-height:1.42;margin:6px 0}
+.who b{display:inline-block;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:2px;padding:1px 10px;margin-right:6px;color:var(--ink);vertical-align:2px}
 .long{display:none}
 .panel.show .long{display:inline}
 .panel.show .short{display:none}
@@ -129,12 +137,12 @@ canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:
 /* 열렸을 때는 더 크게 */
 .panel.show .more{font-size:25px}
 .panel.show h2{font-size:46px}
-.panel.show .stat b{font-size:104px}
+.panel.show .stat b{font-size:96px}
 .panel.show .stat span{font-size:28px}
 .panel.show .chips span{font-size:19px}
 .panel.show .quote{font-size:46px}
 .panel.show .pair span{font-size:21px}
-.panel.show .sol b{font-size:30px}
+.panel.show .sol b{font-size:28px}
 .panel.show .sol span{font-size:23px}
 .panel.show .eff h3{font-size:32px}
 .panel.show .eff p{font-size:24px}
@@ -145,7 +153,54 @@ canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:
 .panel.show .who .more{font-size:22px!important}
 .panel.show .feat figcaption b{font-size:26px}
 .panel.show .shot{height:190px}
+.panel.show .feat figure{gap:10px}
 .panel.show .feat .fx{font-size:20px}
+/* 문제: 학생 경험 */
+.ask{margin-top:2px;border-left:4px solid var(--violet);background:var(--lav);padding:10px 16px}
+.ask-h{font-size:15px;font-weight:800;color:var(--violet);margin-bottom:4px}
+.ask p{font-size:20px;line-height:1.45;color:#26354d}
+.panel.show .ask{display:none}
+/* 해결: AI / 학생 역할 */
+.split{display:grid;grid-template-columns:1fr 1fr;margin-top:14px;border:1px solid var(--line)}
+.split div{padding:9px 14px;font-size:17px;line-height:1.35;background:#f4f6f9}
+.split div.me{background:var(--violet);color:#fff}
+.split b{display:block;font-size:14px;letter-spacing:.06em;opacity:.8;margin-bottom:2px}
+.panel.show .split div{font-size:22px;padding:14px 20px}
+.panel.show .split b{font-size:16px}
+/* 이론 */
+.th{display:grid;gap:14px}
+.th>div{border-left:4px solid var(--violet);padding-left:14px}
+.th>div>b{display:block;font-size:21px;letter-spacing:-.03em;line-height:1.25}
+.th>div>small{display:block;font-size:14px;color:var(--muted);margin:1px 0 3px}
+.th>div>span{display:block;font-size:19px;line-height:1.4;color:#26354d}
+.th .more{margin-top:6px;color:#26354d}
+.panel.show .th>div>b{font-size:27px}
+.panel.show .th>div>small{font-size:17px}
+.panel.show .th>div>span{font-size:22px;font-weight:700;color:var(--violet)}
+.panel.show .th .more{font-size:19.5px;line-height:1.5}
+.panel.show .th{gap:14px}
+/* 차별성·한계 */
+.diff h3{font-size:24px;letter-spacing:-.04em;color:var(--violet);margin-bottom:4px}
+.flow{font-size:21px;line-height:1.4;font-weight:700}
+.credit{margin:12px 0 4px}
+.credit .row{display:grid;grid-template-columns:78px 1fr auto;align-items:center;gap:8px;margin:5px 0;font-size:15px}
+.credit .row i{height:16px;background:var(--violet);display:block}
+.credit .row.old i{background:#b7c4d6}
+.credit .row b{font-size:16px;color:var(--violet)}
+.credit .row.old b{color:var(--muted)}
+.credit small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.lim-h{margin-top:14px}
+.lim{font-size:20px;line-height:1.4}
+.diff .more{font-size:19px!important;line-height:1.5;margin-top:6px}
+.diff .more p+p{margin-top:6px}
+.panel.show .diff h3{font-size:30px}
+.panel.show .flow{font-size:24px}
+.panel.show .credit .row{grid-template-columns:120px 1fr auto;font-size:19px}
+.panel.show .credit .row i{height:22px}
+.panel.show .credit .row b{font-size:21px}
+.panel.show .credit small{font-size:16px}
+.panel.show .lim{display:none}
+.panel.show .diff .more{font-size:21px!important}
 </style>
 </head>
 <body>
@@ -171,51 +226,60 @@ canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:
   <div class="chev" id="c2">›</div>
 
   <!-- 01 문제 -->
-  <section class="panel" tabindex="0" data-k="problem" data-n="22,202,590,400" data-e="24,168,1080,880">
+  <section class="panel" tabindex="0" data-k="problem" data-n="22,180,620,372" data-e="24,150,1080,880">
     <div class="in">
       <button class="x" aria-label="닫기">×</button>
       <div class="lab">01 · 문제 선정 배경</div>
       <h2>왜 기회를 놓칠까?</h2>
       <div class="stat"><b>120개</b><span>공지 게시판이<br>94개 기관에 흩어져 있다<small>2026년 11월 직접 조사한 교내 공지 게시판 수</small></span></div>
-      <p class="core hide-open">학생이 여러 곳을 직접 확인해야 하고, 어떤 정보를 아느냐에 따라 학습 기회가 달라집니다.</p>
-      <div class="chips"><span>학과·학부 약 50</span><span>센터 약 25</span><span>단과대 12</span><span>대학원 11</span><span>사업단 7</span><span>본부</span></div>
+      <div class="ask">
+        <div class="ask-h">이런 경험, 있지 않나요?</div>
+        <p>“마감이 지나고 나서야 학과 게시판에서 공지를 봤다.”</p>
+        <p>“AI에게 과제를 맡기고 나니, 무엇을 배웠는지 설명하기 어려웠다.”</p>
+      </div>
       <div class="more">
         <ul class="dots">
           <li>아주대에는 특강, 비교과 활동, 진로 지원 프로그램이 다양하게 열립니다.</li>
           <li>하지만 공지가 학교 포털·학과 홈페이지·센터 게시판 등에 흩어져 있어, 학생이 여러 곳을 직접 확인해야 합니다.</li>
           <li>같은 학교에 다녀도 어떤 정보를 아느냐에 따라 학습 기회가 달라지고, <b>정보·지식 격차</b>가 벌어집니다.</li>
+          <li>AI로 학습이 편해질수록 판단과 성찰까지 AI에게 넘기는 <b>사고의 외주화</b>도 쉽게 일어납니다.</li>
         </ul>
+        <div class="chips"><span>학과·학부 약 50</span><span>센터 약 25</span><span>단과대 12</span><span>대학원 11</span><span>사업단 7</span><span>본부</span></div>
       </div>
     </div>
   </section>
 
   <!-- 02 질문 -->
-  <section class="panel dark" tabindex="0" data-k="question" data-n="626,202,660,400" data-e="420,160,1080,900">
+  <section class="panel dark" tabindex="0" data-k="question" data-n="656,180,560,372" data-e="410,128,1110,930">
     <div class="in">
       <button class="x" aria-label="닫기">×</button>
       <div class="lab">02 · 핵심 탐구 질문</div>
-      <p class="quote">프로그램을 놓치는 건<br><em>학생 개인의 노력 부족</em> 때문만일까?</p>
-      <div class="pair"><span>찾기의 문제</span><span>고르기의 문제</span></div>
-      <p class="core hide-open">홍보가 부족한 탓일까? 공지가 흩어져 있고 포털 공지의 가독성이 낮아서는 아닐까?</p>
+      <p class="quote">프로그램을 놓치는 건<br><em>학생 개인의 노력 부족</em><br>때문만일까?</p>
+      <div class="pair"><span>찾기의 문제</span><span>고르기의 문제</span><span>생각하기의 문제</span></div>
       <div class="more">
         <div class="qa">
-          <div><b>홍보가 부족한 탓일까?</b><br>아니면 공지가 여러 곳에 흩어져 있고, 포털 공지의 가독성도 낮아서 학생들이 프로그램을 놓치는 것은 아닐까?</div>
-          <div><b>또 하나의 문제</b><br>공지를 찾았다고 끝이 아닙니다. 여러 활동 중 지금 내가 참여할 수 있는 활동인지, 나에게 맞는 것은 무엇인지 비교하고 골라야 합니다.</div>
+          <div><b>찾기 · 홍보가 부족한 탓일까?</b><br>공지가 여러 곳에 흩어져 있고, 포털 공지의 가독성도 낮아서 학생들이 프로그램을 놓치는 것은 아닐까?</div>
+          <div><b>고르기 · 찾았다고 끝이 아니다</b><br>여러 활동 중 지금 내가 참여할 수 있는지, 나에게 맞는 것은 무엇인지 비교하고 골라야 합니다.</div>
+          <div><b>생각하기 · AI가 골라 준다면?</b><br>추천을 그대로 따르면 그 선택은 누구의 것일까? 선택과 성찰은 학생에게 남아야 합니다.</div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 03 해결 -->
-  <section class="panel" tabindex="0" data-k="solution" data-n="1300,202,598,400" data-e="832,160,1080,900">
+  <section class="panel" tabindex="0" data-k="solution" data-n="1230,180,668,372" data-e="810,128,1090,930">
     <div class="in">
       <button class="x" aria-label="닫기">×</button>
       <div class="lab">03 · 해결 방안</div>
       <h2>찾기는 쉽게, 선택은 직접</h2>
       <div class="sol">
-        <div><i>1</i><p><b>통합 공지</b><span>흩어진 공지를 한 화면에 모아 보기</span><span class="det">학과·분야·지원 대상·마감일로 골라 봅니다.</span></p></div>
+        <div><i>1</i><p><b>통합 공지</b><span>흩어진 공지를 한 화면에</span><span class="det">학과·분야·지원 대상·마감일로 골라 봅니다.</span></p></div>
         <div><i>2</i><p><b>L-Map 내 배움 지도</b><span>자료만 올리면 자동으로 기록·연결</span><span class="det">관심사, 해 본 활동, 활동에서 배운 점을 자동으로 기록하고 연결합니다. 언제든 직접 수정할 수 있습니다.</span></p></div>
         <div><i>3</i><p><b>이유를 보여 주는 추천</b><span>관심 분야와 새로운 분야를 함께</span><span class="det">기록을 바탕으로 관심 분야와 새로운 분야의 공지를 함께 보여 주고, 왜 추천되었는지 확인할 수 있습니다.</span></p></div>
+      </div>
+      <div class="split">
+        <div><b>AI가 맡는 일</b>공지 수집 · 분류 · 기록 · 연결</div>
+        <div class="me"><b>학생이 하는 일</b>선택 · 성찰 · 다음 질문</div>
       </div>
       <div class="more">
         <p class="lmapdef"><b>L-Map</b>은 '내가 무엇에 관심이 있고, 어떤 경험을 했고, 그 경험이 다음 관심으로 어떻게 이어졌는지'를 연결한 개인 배움 지도입니다.</p>
@@ -224,73 +288,94 @@ canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:
   </section>
 
   <!-- 04 기능 -->
-  <section class="panel" tabindex="0" data-k="features" data-x="3.1" data-in="0.12,0.115" data-n="22,616,880,446" data-e="20,116,1320,952">
+  <section class="panel" tabindex="0" data-k="features" data-x="3.1" data-in="0.12,0.115" data-n="22,566,620,494" data-e="20,116,1320,952">
     <div class="in">
       <button class="x" aria-label="닫기">×</button>
       <div class="lab">04 · 주요 기능</div>
       <div class="feat">
         <figure>
           <div class="shot" style="background-image:url(img/tagging.jpg);background-position:left top"></div>
-          <figcaption><span class="num">01</span><b>공지 크롤링 · 자동 태깅 · 분류</b><span class="brief">모은 공지에 분야 태그를 자동으로</span>
+          <figcaption><span class="num">01</span><b>공지 크롤링 · 자동 태깅 · 분류</b>
             <p class="fx">교내 게시판의 공지를 자동으로 모으고, 분야·지원 대상·마감일 태그를 붙여 분류합니다. 규칙으로 먼저 분류하고 애매한 공지만 AI가 보강해 비용을 아낍니다.</p></figcaption>
         </figure>
         <figure>
           <div class="shot" style="background-image:url(img/grouping.jpg);background-position:left top"></div>
-          <figcaption><span class="num">02</span><b>중복 공지 · 재공지 묶기</b><span class="brief">같은 공지는 하나로, 재공지는 시간순으로</span>
+          <figcaption><span class="num">02</span><b>중복 공지 · 재공지 묶기</b>
             <p class="fx">여러 학과에 똑같이 올라온 공지는 하나로 묶고, 수정·재공지는 최초 공지부터 최근 공지까지 시간순으로 정리합니다.</p></figcaption>
         </figure>
         <figure>
           <div class="shot" style="background-image:url(img/lmap.jpg);background-position:center 40%"></div>
-          <figcaption><span class="num">03</span><b>L-Map 기반 개인 맞춤 그래프</b><span class="brief">영역 → 분야 → 과목·동아리·주제</span>
+          <figcaption><span class="num">03</span><b>L-Map 기반 맞춤 그래프</b>
             <p class="fx">학습 폴더 이름, 웹 방문 기록, 관심 키워드에서 관심사를 뽑아 그래프로 잇고, 노란 마름모로 연결된 교내 활동을 보여 줍니다.</p></figcaption>
         </figure>
         <figure>
           <div class="shot" style="background-image:url(img/insight.jpg);background-position:left top"></div>
-          <figcaption><span class="num">04</span><b>L-Map 기반 인사이트 <span class="tagnote">(예시 화면)</span></b><span class="brief">관심사로 매일 쓰는 A4 1~3장 칼럼</span>
+          <figcaption><span class="num">04</span><b>L-Map 기반 인사이트 <span class="tagnote">(예시 화면)</span></b>
             <p class="fx">L-Map의 관심사를 바탕으로 매일 A4 1~3장 분량의 인사이트를 만들어, 관심이 교실 밖으로 이어지게 돕습니다.</p></figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <!-- 05 교육적 효과 -->
-  <section class="panel" tabindex="0" data-k="edu" data-n="916,616,480,446" data-e="580,170,1060,890">
+  <!-- 05 이론적 근거 -->
+  <section class="panel" tabindex="0" data-k="theory" data-x="2.8" data-in="0.13,0.12" data-n="656,566,452,494" data-e="370,124,1200,944">
     <div class="in">
       <button class="x" aria-label="닫기">×</button>
-      <div class="lab">05 · 교육적 효과</div>
-      <div class="eff">
-        <div><h3><i>격차</i>교육 격차 감소</h3><p>누구나 같은 교내 기회에 닿도록. AjouLLM 크레딧으로 누구나 무료 이용</p>
-          <div class="more"><p>아주대가 제공하는 각종 활동 정보를 상세하고 간편하게 정리해 정보·지식 격차를 줄입니다. 학교가 기본 제공하는 <b>AjouLLM 크레딧</b>만으로 누구나 무료로 이용할 수 있습니다.</p></div></div>
-        <div><h3><i>주체</i>선제적 학습 에이전트</h3><p>기술이 선택을 대신하는 '사고의 외주화'를 경계합니다</p>
-          <div class="more"><p>AI와 추천 알고리즘이 보편화되는 환경에서, 기술이 학생의 선택을 대신 결정해 버리는 '사고의 외주화'를 경계합니다. 기술의 효율성으로 부차적인 시간 낭비를 줄이고, 학생이 주체적으로 판단하고 성찰할 수 있는 환경을 직접 설계했습니다.</p></div></div>
+      <div class="lab">05 · 이론적 근거</div>
+      <div class="th">
+        <div><b>인지부하 · 인지적 오프로딩</b><small>Sweller, 1988 · Risko &amp; Gilbert, 2016</small><span>기록·정리는 L-Map에 맡기고, 판단·성찰은 학생이</span>
+          <p class="more">작업기억은 한정되어 있습니다. 과제 형식에서 생기는 <b>외재적 부하</b>는 줄여도 배움이 손상되지 않으므로, 기록·분류·연결은 L-Map이 대신합니다(오프로딩). 그렇게 비운 여유를 활동을 고른 이유, 배운 점, 다음 선택처럼 배움을 만드는 생각에 씁니다. 판단과 성찰까지 넘기면 오프로딩이 아니라 사고의 외주화가 됩니다.</p></div>
+        <div><b>교육의 세 가지 목적</b><small>게르트 비에스타</small><span>관심 분야(자격화) · 새 분야(사회화) · 직접 선택(주체화)</span>
+          <p class="more">좋은 교육은 자격화·사회화·주체화를 함께 고려합니다. 관심 분야 추천은 역량 개발(자격화), 새로운 분야 추천은 다양한 공동체 경험(사회화), 추천 이유를 보고 학생이 직접 고르는 것은 주체화로 이어집니다.</p></div>
+        <div><b>교육 기회의 평등 · 학교 효과 연구</b><small>제임스 콜먼 · 로버트 에드먼즈</small><span>학교가 주는 기회에 누구나 닿도록</span>
+          <p class="more">가정환경과 사회적 조건은 학업성취와 교육 기회에 영향을 줍니다(콜먼). 학교는 그 조건이 배움으로 그대로 이어지는 정도를 줄일 수 있습니다(에드먼즈). 흩어진 공지를 한곳에 모으는 것은 학교가 이미 가진 기회를 누구나 발견하게 하는 일입니다.</p></div>
+        <p class="more">비판적 문해교육(파울루 프레이리): 활동의 성과를 참여 횟수가 아니라, 학생이 스스로 질문하고 자신의 선택을 설명할 수 있는지로 봅니다.</p>
       </div>
-      <span class="motto">선제적으로 찾아주되, 결정은 학생이.</span>
     </div>
   </section>
 
-  <!-- 06 기대 효과 · 차별성 -->
-  <section class="panel" tabindex="0" data-k="expect" data-n="1410,616,488,446" data-e="840,160,1060,900">
+  <!-- 06 교육적 효과 · 기대 효과 -->
+  <section class="panel" tabindex="0" data-k="edu" data-n="1122,566,384,494" data-e="560,140,1060,900">
     <div class="in">
       <button class="x" aria-label="닫기">×</button>
-      <div class="lab">06 · 기대 효과 · 차별성</div>
-      <div class="two">
-        <div>
-          <h3>기대 효과</h3>
-          <div class="who">
-            <p><b>아주대 학생</b><span class="short">정보 접근성 향상, 주체적인 학습·진로 설계</span><span class="long">정보 접근성 향상 및 개인의 관심사에 기반한 주체적인 학습·진로 설계 가능</span></p>
-            <p><b>대학·교육 담당자</b><span class="short">참여 기회 확대, 홍보 부담 절감, 다른 대학 확장</span><span class="long">비교과 프로그램 참여 기회 확대 및 학생 성장 과정 파악, 각종 활동의 홍보 부담 절감, 다른 대학으로도 시스템 확장 가능</span></p>
-          </div>
+      <div class="lab">06 · 기대 효과</div>
+      <div class="subh">교육적 효과</div>
+      <div class="eff">
+        <div><h3><i>격차</i>교육 격차 감소</h3><p>누구나 같은 교내 기회에 닿도록</p>
+          <div class="more"><p>아주대가 제공하는 각종 활동 정보를 상세하고 간편하게 정리해 정보·지식 격차를 줄입니다. 학교가 기본 제공하는 AjouLLM 크레딧만으로 누구나 무료로 이용할 수 있습니다.</p></div></div>
+        <div><h3><i>주체</i>사고의 외주화 경계</h3><p>선택과 성찰은 학생에게</p>
+          <div class="more"><p>AI와 추천 알고리즘이 보편화되는 환경에서 기술이 학생의 선택을 대신 결정해 버리는 '사고의 외주화'를 경계합니다. 부차적인 시간 낭비를 줄이고, 학생이 주체적으로 판단하고 성찰하도록 돕습니다.</p></div></div>
+      </div>
+      <div class="who">
+        <div class="subh">학생과 대학에게</div>
+        <p><b>학생</b><span class="short">정보 접근성 향상, 주체적 학습·진로 설계</span><span class="long">정보 접근성 향상 및 개인의 관심사에 기반한 주체적인 학습·진로 설계 가능</span></p>
+        <p><b>대학</b><span class="short">참여 확대, 홍보 부담 절감, 다른 대학 확장</span><span class="long">비교과 프로그램 참여 기회 확대 및 학생 성장 과정 파악, 각종 활동의 홍보 부담 절감, 다른 대학으로도 시스템 확장 가능</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 차별성 · 한계 · 향후 보완 -->
+  <section class="panel" tabindex="0" data-k="expect" data-n="1520,566,378,494" data-e="840,130,1060,920">
+    <div class="in">
+      <button class="x" aria-label="닫기">×</button>
+      <div class="lab">07 · 차별성 · 한계</div>
+      <div class="diff">
+        <h3>차별성</h3>
+        <p class="flow">공지 통합 → 추천 → 성찰을<br>하나의 흐름으로</p>
+        <div class="credit">
+          <div class="row"><span>AlGoDo</span><i style="width:12%"></i><b>약 90 크레딧</b></div>
+          <div class="row old"><span>기존 방식</span><i style="width:100%"></i><b>수백~수천</b></div>
+          <small>AjouLLM 크레딧 기준 · L-Map 기반 추천·인사이트 생성 전체</small>
         </div>
-        <div>
-          <h3>차별성</h3>
-          <div class="who">
-            <p><b>L-Map</b>가볍고 효율적인 개인 자료구조</p>
-            <p><b>비용</b>저렴한 토큰 비용으로 새로운 서비스</p>
-            <div class="more">
-              <p>개인을 파악하는 데이터가 과도하게 방대해지지 않도록 L-Map이라는 효율적인 그래프 자료구조를 도입했습니다.</p>
-              <p style="margin-top:8px">그래프 형태의 데이터베이스를 쓰기 때문에 인사이트와 추천 활동 분류에 아주 적은 양의 토큰만 사용합니다. 기존에 없던 서비스를 학교의 AjouLLM 크레딧 안에서 운영할 수 있고, 외부 API를 쓰더라도 매우 적은 비용만 듭니다.</p>
-            </div>
-          </div>
+        <div class="more">
+          <p>기존 연구와 서비스는 AI 활용, 비교과 프로그램 추천처럼 개별 기능만 다뤘습니다. AlGoDo는 공지 통합부터 추천, 활동 성찰까지 하나의 서비스로 잇습니다.</p>
+          <p>L-Map이라는 가벼운 그래프 자료구조에 개인을 요약해 두기 때문에, 약 90 크레딧이면 추천과 인사이트 생성을 모두 이용할 수 있습니다. 개인 데이터를 그대로 올리고 AI가 매번 정리·분석하는 기존 방식은 수백~수천 크레딧이 듭니다.</p>
+        </div>
+        <h3 class="lim-h">한계 · 향후 보완</h3>
+        <p class="lim">실제 효과는 유저 테스트로 검증 필요</p>
+        <div class="more">
+          <p>개별 분야(AI 활용, 비교과 추천)의 연구는 있지만, 통합 서비스가 교육 격차 해소에 직접 도움이 된다는 연구는 아직 없습니다. 실제 학생을 대상으로 한 유저 테스트로 효과를 검증해야 합니다.</p>
+          <p>AI의 분류와 추천은 틀릴 수 있으므로, 학생이 L-Map을 직접 고치고 추천을 거절할 수 있게 계속 보완합니다.</p>
         </div>
       </div>
     </div>
@@ -321,6 +406,7 @@ canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:
     question: { fill: ["#21406c", "#162c4d"], line: "#1B365D", glow: "#9db8dd", bar: "#9db8dd" },
     solution: { fill: ["#ffffff", "#f3f6fa"], line: "#d3dbe6", glow: "#1B365D", bar: "#1B365D" },
     features: { fill: ["#ffffff", "#f3f6fa"], line: "#d3dbe6", glow: "#1B365D", bar: "#1B365D" },
+    theory:   { fill: ["#ffffff", "#f3f6fa"], line: "#d3dbe6", glow: "#1B365D", bar: "#1B365D" },
     edu:      { fill: ["#eef2f8", "#e3e9f2"], line: "#d3dbe6", glow: "#1B365D", bar: "#1B365D" },
     expect:   { fill: ["#eef2f8", "#e3e9f2"], line: "#d3dbe6", glow: "#1B365D", bar: "#1B365D" },
   };
@@ -439,8 +525,8 @@ canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:
 
   // 흐름 화살표: 2행 패널 사이
   const chevs = [document.getElementById("c1"), document.getElementById("c2")];
-  Object.assign(chevs[0].style, { left: 619 - 25 + "px", top: 402 - 25 + "px" });
-  Object.assign(chevs[1].style, { left: 1293 - 25 + "px", top: 402 - 25 + "px" });
+  Object.assign(chevs[0].style, { left: 649 - 22 + "px", top: 366 - 22 + "px" });
+  Object.assign(chevs[1].style, { left: 1223 - 22 + "px", top: 366 - 22 + "px" });
 
   panels.forEach(layout);                       // 첫 화면부터 제자리에 (처음 그릴 때 엉뚱한 패널이 열리지 않도록)
   const readyAt = performance.now() + 400;
