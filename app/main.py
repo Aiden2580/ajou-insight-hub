@@ -8,7 +8,7 @@ import threading
 from collections import Counter
 
 from fastapi import Body, FastAPI, File, Form, Header, HTTPException, Query, UploadFile
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import config, folders, grouping, insight, interest, presentation, scheduler, tagger
@@ -43,9 +43,18 @@ def _startup():
         scheduler.start()
 
 
+def _asset_version() -> str:
+    """정적 파일이 바뀌면 값이 바뀐다. 브라우저가 예전 app.js를 캐시해 새 버튼이 동작하지 않는 일을 막는다."""
+    return str(int(max((STATIC / f).stat().st_mtime for f in ("app.js", "style.css"))))
+
+
 @app.get("/")
 def index():
-    return FileResponse(STATIC / "index.html")
+    html = (STATIC / "index.html").read_text(encoding="utf-8")
+    v = _asset_version()
+    for f in ("/static/app.js", "/static/style.css"):
+        html = html.replace(f'"{f}"', f'"{f}?v={v}"')
+    return HTMLResponse(html, headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/poster")
