@@ -91,7 +91,7 @@ def test_bundled_snapshot_used_when_db_empty(monkeypatch, tmp_path):
 
 
 def test_index_busts_asset_cache():
-    """배포 후 브라우저가 예전 app.js를 쓰면 새 버튼이 동작하지 않으므로 버전을 붙인다."""
+    """코드를 바꾼 뒤 브라우저가 예전 app.js를 쓰면 새 버튼이 동작하지 않으므로 버전을 붙인다."""
     with TestClient(app) as cl:
         r = cl.get("/")
     assert r.status_code == 200 and "/static/app.js?v=" in r.text and "/static/style.css?v=" in r.text
