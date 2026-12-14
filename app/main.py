@@ -8,10 +8,10 @@ import threading
 from collections import Counter
 
 from fastapi import Body, FastAPI, File, Form, Header, HTTPException, Query, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import config, folders, grouping, insight, interest, scheduler, tagger
+from . import config, folders, grouping, insight, interest, presentation, scheduler, tagger
 from .crawler.base import available_parsers
 from .crawler.runner import load_sources
 from .db import get_conn, init_db, row_to_notice
@@ -282,6 +282,40 @@ def deep_insight(date: str | None = None, force: bool = False, x_user_id: str | 
     if not ins:
         raise HTTPException(404, "칼럼이 없습니다")
     return ins
+
+
+# ---------- 발표용 데이터 ----------
+@app.get("/api/presentation")
+def presentation_status():
+    """저장된 발표용 데이터가 있는지와 언제 저장했는지."""
+    return presentation.summary(presentation.current())
+
+
+@app.post("/api/presentation/save")
+def presentation_save(x_user_id: str | None = Header(None)):
+    """지금 이 브라우저의 관심 그래프·인사이트를 발표용 데이터로 저장한다 (이전 것을 덮어씀)."""
+    try:
+        return presentation.save(uid(x_user_id))
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@app.post("/api/presentation/load")
+def presentation_load(x_user_id: str | None = Header(None)):
+    """발표용 데이터를 이 사용자 ID로 복사한다. 브라우저는 발표용으로 새 ID를 만들어 호출한다."""
+    try:
+        return presentation.load(uid(x_user_id))
+    except LookupError as e:
+        raise HTTPException(404, str(e))
+
+
+@app.get("/api/presentation/export")
+def presentation_export():
+    """저장된 발표용 데이터 파일. app/presentation_snapshot.json 으로 커밋하면 DB가 비어도 쓸 수 있다."""
+    snap = presentation.current()
+    if not snap:
+        raise HTTPException(404, "저장된 발표용 데이터가 없습니다")
+    return JSONResponse(snap, headers={"Content-Disposition": 'attachment; filename="presentation_snapshot.json"'})
 
 
 # ---------- 운영 ----------
