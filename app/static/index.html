@@ -118,6 +118,10 @@
         <h3>📊 연동 현황</h3>
         <div id="sig-summary" class="small"></div>
         <p class="muted small">공지를 열거나 ☆로 저장하는 행동도 자동으로 관심사에 반영됩니다.</p>
+        <div class="pres-save" id="pres-save-box">
+          <button class="ghost" id="pres-save" title="관리 탭의 '발표용 데이터' 버튼을 누르면 어느 컴퓨터에서든 지금 이 그래프와 인사이트가 보입니다">지금 데이터를 발표용으로 저장</button>
+          <div class="small muted" id="pres-status"></div>
+        </div>
         <button class="danger" id="reset">내 데이터 모두 삭제</button>
       </div>
     </div>
@@ -128,7 +132,10 @@
     <div class="toolbar"><button class="primary refresh-btn" id="crawl-now">공지 새로고침</button><span class="small muted" id="crawl-state"></span></div>
     <div class="panel"><h3>LLM 비용 현황</h3><div id="usage" class="small"></div></div>
     <div class="panel"><h3>수집 대상 게시판</h3><div id="sources" class="small"></div></div>
-    <div class="gallery-link"><a href="/poster" title="전시용 인터랙티브 포스터">갤러리워크</a></div>
+    <div class="gallery-link">
+      <button type="button" id="pres-load" title="저장해 둔 관심 그래프·인사이트를 이 브라우저에서 보기 (처음 보는 컴퓨터에서 시연할 때)">발표용 데이터</button>
+      <a href="/poster" title="전시용 인터랙티브 포스터">갤러리워크</a>
+    </div>
   </section>
 </main>
 

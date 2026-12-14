@@ -8,10 +8,12 @@
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+    del(k) { try { localStorage.removeItem(k); } catch {} },
   };
+  const randomId = (prefix) => prefix + Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join("");
   let UID = store.get("uid");
   if (!UID) {
-    UID = "u-" + Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join("");
+    UID = randomId("u-");
     store.set("uid", UID);
   }
 
@@ -347,7 +349,8 @@
   async function loadInsight(date) {
     let d = await api("/api/insight" + (date ? `?date=${date}` : ""));
     // 하루 1회 자동 생성: 오늘 것이 없을 때만 (서버도 오늘 것이 있으면 재생성하지 않음)
-    if (!date && !autoTried && (!d.history.length || d.history[0].date !== today())) {
+    // 발표용 데이터를 보는 중이면 새로 쓰지 않고 저장해 둔 칼럼을 그대로 보여 준다 (시연 중 대기·토큰 0)
+    if (!date && !autoTried && !presenting() && (!d.history.length || d.history[0].date !== today())) {
       autoTried = true;
       $("#insight-body").innerHTML = '<p class="muted">오늘의 칼럼을 쓰는 중… (최근 소식을 찾느라 1분 정도 걸릴 수 있어요)</p>';
       try { await api("/api/insight/generate", { method: "POST" }); d = await api("/api/insight"); } catch (e) { /* 실패 시 기존 기록 표시 */ }
@@ -540,7 +543,51 @@
   $$(".refresh-btn").forEach((b) => b.addEventListener("click", () => refreshNotices(b)));
   loaders.admin = loadAdmin;
 
+  // ---------- 발표용 데이터 ----------
+  // 내 컴퓨터: '데이터 연동 > 지금 데이터를 발표용으로 저장'으로 그래프·인사이트를 서버에 저장.
+  // 처음 보는 컴퓨터: 관리 탭 '발표용 데이터' → 새 발표용 ID로 복사해 불러온다 (그 브라우저의 원래 데이터는 그대로).
+  function presenting() { return !!store.get("pres_prev_uid"); }
+  function switchUser(id, view, msg) {
+    store.set("uid", id); store.set("view", view); store.set("flash", msg);
+    location.reload();
+  }
+  function presLabel() {
+    $("#pres-load").textContent = presenting() ? "내 데이터로 돌아가기" : "발표용 데이터";
+    $("#pres-save-box").hidden = presenting();
+  }
+  $("#pres-load").addEventListener("click", async (e) => {
+    const prev = store.get("pres_prev_uid");
+    if (prev) { store.del("pres_prev_uid"); return switchUser(prev, "admin", "내 데이터로 돌아왔어요."); }
+    const b = e.currentTarget, id = randomId("p-");
+    b.disabled = true;
+    try {
+      const r = await fetch("/api/presentation/load", { method: "POST", headers: { "X-User-Id": id } });
+      if (!r.ok) {
+        toast(r.status === 404 ? "저장된 발표용 데이터가 없어요. 내 컴퓨터의 '데이터 연동' 탭에서 먼저 저장하세요." : "발표용 데이터를 불러오지 못했어요.", 4000);
+        return;
+      }
+      store.set("pres_prev_uid", UID);
+      switchUser(id, "graph", "발표용 데이터를 불러왔어요.");
+    } catch { toast("발표용 데이터를 불러오지 못했어요."); } finally { b.disabled = false; }
+  });
+  function renderPres(s) {
+    const when = s.saved_at ? new Date(s.saved_at).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+    $("#pres-status").textContent = s.available
+      ? `저장된 발표용 데이터: ${when} · 관심 노드 ${s.nodes}개 · 칼럼 ${s.insights}편`
+      : "아직 저장된 발표용 데이터가 없어요.";
+  }
+  $("#pres-save").addEventListener("click", async () => {
+    if (!confirm("지금 이 브라우저의 관심 그래프와 인사이트를 발표용 데이터로 저장할까요?\n이전에 저장한 발표용 데이터는 바뀝니다.")) return;
+    try { renderPres(await api("/api/presentation/save", { method: "POST" })); toast("발표용 데이터로 저장했어요."); }
+    catch { toast("저장할 관심 그래프나 인사이트가 아직 없어요."); }
+  });
+  const loadConnect = loaders.connect;
+  loaders.connect = () => { loadConnect(); if (!presenting()) api("/api/presentation").then(renderPres).catch(() => {}); };
+  presLabel();
+
   // ---------- 시작 ----------
   loadSourcesOnce();
   show(store.get("view") || "graph");
+  const flash = store.get("flash");
+  if (flash) { store.del("flash"); toast(flash); }
 })();
