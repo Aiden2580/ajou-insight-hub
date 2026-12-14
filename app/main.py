@@ -287,15 +287,20 @@ def deep_insight(date: str | None = None, force: bool = False, x_user_id: str | 
 # ---------- 발표용 데이터 ----------
 @app.get("/api/presentation")
 def presentation_status():
-    """저장된 발표용 데이터가 있는지와 언제 저장했는지."""
-    return presentation.summary(presentation.current())
+    """저장된 발표용 데이터가 있는지, 언제 저장했는지, 서버에 저장 비밀번호가 설정됐는지."""
+    return {**presentation.summary(presentation.current()), "password_set": bool(config.PRESENTATION_PASSWORD)}
 
 
 @app.post("/api/presentation/save")
-def presentation_save(x_user_id: str | None = Header(None)):
-    """지금 이 브라우저의 관심 그래프·인사이트를 발표용 데이터로 저장한다 (이전 것을 덮어씀)."""
+def presentation_save(payload: dict = Body(default={}), x_user_id: str | None = Header(None)):
+    """지금 이 브라우저의 관심 그래프·인사이트를 발표용 데이터로 저장한다 (이전 것을 덮어씀). 비밀번호 필요."""
+    u = uid(x_user_id)
     try:
-        return presentation.save(uid(x_user_id))
+        presentation.check_password(payload.get("password"))
+    except presentation.PasswordError as e:
+        raise HTTPException(e.status, str(e))
+    try:
+        return presentation.save(u)
     except ValueError as e:
         raise HTTPException(400, str(e))
 
@@ -309,9 +314,14 @@ def presentation_load(x_user_id: str | None = Header(None)):
         raise HTTPException(404, str(e))
 
 
-@app.get("/api/presentation/export")
-def presentation_export():
-    """저장된 발표용 데이터 파일. app/presentation_snapshot.json 으로 커밋하면 DB가 비어도 쓸 수 있다."""
+@app.post("/api/presentation/export")
+def presentation_export(payload: dict = Body(default={})):
+    """저장된 발표용 데이터 파일. app/presentation_snapshot.json 으로 커밋하면 DB가 비어도 쓸 수 있다.
+    방문 기록 같은 원본 신호가 들어 있어 저장과 같은 비밀번호가 필요하다."""
+    try:
+        presentation.check_password(payload.get("password"))
+    except presentation.PasswordError as e:
+        raise HTTPException(e.status, str(e))
     snap = presentation.current()
     if not snap:
         raise HTTPException(404, "저장된 발표용 데이터가 없습니다")

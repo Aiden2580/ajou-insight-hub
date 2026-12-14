@@ -53,3 +53,6 @@ def llm_enabled() -> bool:
 
 # 수집에서 제외하는 게시판 (칼럼·보도 기사 위주라 활동 공지가 아님). 이미 모인 글도 서버 시작 시 지운다.
 EXCLUDED_SOURCES = {s.strip() for s in os.getenv("EXCLUDED_SOURCES", "press_rss").split(",") if s.strip()}
+
+# 발표용 데이터 저장 비밀번호. 비어 있으면 저장(덮어쓰기)과 내보내기를 막는다. 불러오기는 누구나.
+PRESENTATION_PASSWORD = os.getenv("PRESENTATION_PASSWORD", "")

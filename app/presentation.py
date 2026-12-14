@@ -8,10 +8,13 @@
 """
 from __future__ import annotations
 
+import hmac
 import json
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+from . import config
 from .db import get_conn, meta_get, meta_set
 
 META_KEY = "presentation_snapshot"
@@ -27,6 +30,22 @@ TABLES = {
                  "deep_md", "deep_by", "created_at"),
     "bookmarks": ("notice_id", "created_at"),
 }
+
+
+class PasswordError(Exception):
+    def __init__(self, msg: str, status: int):
+        super().__init__(msg)
+        self.status = status
+
+
+def check_password(given: str | None) -> None:
+    """저장·내보내기 전에 서버 환경 변수 PRESENTATION_PASSWORD와 비교한다 (UI만이 아니라 서버에서 막음)."""
+    expected = config.PRESENTATION_PASSWORD
+    if not expected:
+        raise PasswordError("서버에 발표용 저장 비밀번호(PRESENTATION_PASSWORD)가 설정되지 않아 저장할 수 없습니다", 503)
+    if not isinstance(given, str) or not given or not hmac.compare_digest(given.encode(), expected.encode()):
+        time.sleep(1)  # 무작위 대입을 느리게
+        raise PasswordError("비밀번호가 맞지 않습니다", 403)
 
 
 def build(user_id: str) -> dict:
