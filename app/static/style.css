@@ -187,5 +187,7 @@ table.src td, table.src th { border-bottom: 1px solid var(--line); padding: 6px 
 .gallery-link button:disabled { cursor: wait; }
 .pres-save { margin: 10px 0 12px; }
 .pres-save #pres-status { margin-top: 4px; }
+.pres-note { margin: 8px 0 0 auto; max-width: 460px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; line-height: 1.6; }
+.pres-note b { color: var(--accent, #6ea8ff); }
 .pres-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .pres-row input { flex: 1 1 140px; min-width: 0; }

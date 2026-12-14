@@ -5,7 +5,7 @@
 
 > 핵심 가치: **그래프형 자료구조로 컨텍스트를 압축해, 적은 LLM 토큰 비용으로 개인 맞춤 서비스를 제공한다.**
 
-PC와 모바일 브라우저 모두에서 동작하는 반응형 웹앱이며(홈 화면에 추가 가능), 서버 하나(Python)로 배포됩니다.
+PC와 모바일 브라우저 모두에서 동작하는 반응형 웹앱이며(홈 화면에 추가 가능), 서버 하나(Python)를 로컬 노트북에서 직접 실행합니다.
 
 ## 화면
 
@@ -33,19 +33,10 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000
 공지는 **모든 활동** 또는 **관리** 화면의 **공지 새로고침** 버튼을 누를 때만 수집합니다(토큰 절약 기본값).
 주기적 자동 수집은 `AUTO_CRAWL=1`(`CRAWL_INTERVAL_MIN`분마다), 매일 정해진 시각 인사이트 일괄 생성은 `AUTO_INSIGHT=1`(`INSIGHT_HOUR_KST`시)로 켤 수 있습니다. 그래프 화면의 **데모 프로필로 체험** 버튼으로 시드 데이터를 바로 볼 수 있습니다.
 
-Docker: `docker build -t ajou-hub . && docker run -p 8000:8000 -v $PWD/data:/data --env-file .env ajou-hub`
-Render.com: 저장소 연결 후 `render.yaml` Blueprint 사용. 아래 자동 배포 참고.
+Docker로 실행하려면: `docker build -t ajou-hub . && docker run -p 8000:8000 -v $PWD/data:/data --env-file .env ajou-hub`
 
-### GitHub Actions로 Render 자동 배포
-
-`main`에 push하면 `.github/workflows/deploy.yml`이 테스트를 돌리고, 통과하면 Render Deploy Hook을 호출해 배포합니다. PR에서는 테스트만 돌립니다.
-
-1. Render 대시보드 **New > Blueprint** 에서 이 저장소를 선택하면 `render.yaml`대로 서비스가 만들어집니다.
-2. 생성 화면(또는 서비스 **Environment**)에서 `BAZE_API_KEY`에 아주LLM API Gateway 키를 넣습니다. `ANTHROPIC_API_KEY`는 비워 둬도 됩니다.
-3. 서비스 **Settings > Deploy Hook** 의 URL을 복사해 GitHub 저장소 **Settings > Secrets and variables > Actions** 에 `RENDER_DEPLOY_HOOK_URL` 이름으로 추가합니다.
-4. 이후 `main`에 push하거나 Actions 탭에서 **Test & Deploy** 를 수동 실행하면 배포됩니다.
-
-`render.yaml`은 `autoDeploy: false`라서 Render가 직접 중복 배포하지 않고, 테스트를 통과한 커밋만 배포됩니다. LLM 키는 GitHub에 두지 않고 Render에만 둡니다.
+서버는 로컬 노트북에서 직접 엽니다 (GitHub에서 배포하지 않음). GitHub Actions(`.github/workflows/test.yml`)는 PR과 `main` push에서 테스트만 돌립니다.
+코드를 받은 뒤에는 서버(uvicorn)를 다시 시작해야 새 기능이 반영됩니다.
 
 ## LLM 연결 (아주LLM BAZE / Anthropic)
 
@@ -121,12 +112,14 @@ Render.com: 저장소 연결 후 `render.yaml` Blueprint 사용. 아래 자동 �
 
 ## 발표용 데이터 (처음 보는 컴퓨터에서 시연)
 
-0. 서버 환경 변수 `PRESENTATION_PASSWORD`에 저장 비밀번호를 넣는다 (Render: Environment, 로컬: `.env`). 비어 있으면 저장과 내보내기가 막힌다. 제3자가 발표용 데이터를 덮어쓰지 못하게 서버에서 확인한다.
+0. 서버 환경 변수 `PRESENTATION_PASSWORD`에 저장 비밀번호를 넣는다 (노트북의 `.env`, 바꾼 뒤 서버 재시작). 비어 있으면 저장과 내보내기가 막힌다. 제3자가 발표용 데이터를 덮어쓰지 못하게 서버에서 확인한다.
 1. **내 컴퓨터**에서 `데이터 연동 > 연동 현황`에 비밀번호를 넣고 `지금 데이터를 발표용으로 저장`을 누른다. 이 브라우저의 관심 그래프(노드·엣지·신호), 인사이트(칼럼·더 알아보기), 저장 목록이 서버 DB에 스냅샷으로 보관된다. 다시 누르면 덮어쓴다.
 2. **발표 컴퓨터**에서 사이트를 열고 `관리` 탭 맨 아래 `발표용 데이터`를 누른다. 스냅샷을 발표용 새 ID로 복사해 불러오므로 그 브라우저의 원래 데이터와 저장해 둔 원본은 바뀌지 않는다. 같은 자리의 `내 데이터로 돌아가기`로 되돌린다.
 3. 발표용 데이터를 보는 동안에는 인사이트 탭을 열어도 새 칼럼을 쓰지 않고 저장해 둔 칼럼을 바로 보여 준다 (대기 0, 토큰 0).
 
-서버 DB가 비어도 쓰려면 `POST /api/presentation/export` (본문 `{"password": "..."}`)로 받은 파일을 `app/presentation_snapshot.json`으로 커밋한다. DB에 저장한 스냅샷이 없을 때 이 파일을 쓴다.
+서버 DB가 비어도 쓰려면 `POST /api/presentation/export` (본문 `{"password": "..."}`)로 받은 파일을 `app/presentation_snapshot.json`으로 커밋한다. DB에 저장한 스냅샷이 없을 때 이 파일을 쓴다. 이 파일에는 방문 기록 제목·URL 같은 원본 신호가 들어 있으므로 **공개 저장소에는 커밋하지 않는다.**
+
+발표 컴퓨터는 노트북 서버에 접속해야 한다. 노트북과 같은 와이파이에서 `http://<노트북 IP>:8000`으로 열고 (서버는 `--host 0.0.0.0`으로 실행, 방화벽에서 8000 포트 허용), 노트북 IP는 Windows `ipconfig`, macOS `ipconfig getifaddr en0`으로 확인한다. 저장 데이터는 노트북의 `data/hub.db`에 있다. 버튼을 눌러도 안 열리면 버튼 아래에 원인(저장된 데이터 없음 / 서버가 예전 버전 / 연결 실패)과 할 일이 표시된다.
 
 ## 개인정보
 

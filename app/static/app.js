@@ -558,17 +558,28 @@
   $("#pres-load").addEventListener("click", async (e) => {
     const prev = store.get("pres_prev_uid");
     if (prev) { store.del("pres_prev_uid"); return switchUser(prev, "admin", "내 데이터로 돌아왔어요."); }
-    const b = e.currentTarget, id = randomId("p-");
-    b.disabled = true;
+    const b = e.currentTarget, id = randomId("p-"), note = $("#pres-note");
+    const fail = (html) => { note.innerHTML = html; note.hidden = false; toast("발표용 데이터를 불러오지 못했어요."); };
+    b.disabled = true; note.hidden = true;
     try {
       const r = await fetch("/api/presentation/load", { method: "POST", headers: { "X-User-Id": id } });
-      if (!r.ok) {
-        toast(r.status === 404 ? "저장된 발표용 데이터가 없어요. 내 컴퓨터의 '데이터 연동' 탭에서 먼저 저장하세요." : "발표용 데이터를 불러오지 못했어요.", 4000);
-        return;
+      if (r.ok) {
+        const s = await r.json();
+        store.set("pres_prev_uid", UID);
+        return switchUser(id, "graph", `발표용 데이터를 불러왔어요 (관심 노드 ${s.nodes}개 · 칼럼 ${s.insights}편).`);
       }
-      store.set("pres_prev_uid", UID);
-      switchUser(id, "graph", "발표용 데이터를 불러왔어요.");
-    } catch { toast("발표용 데이터를 불러오지 못했어요."); } finally { b.disabled = false; }
+      const detail = (await r.json().catch(() => ({}))).detail || "";
+      if (r.status === 404 && detail.includes("발표용")) {
+        fail(`<b>이 서버에 저장된 발표용 데이터가 아직 없어요.</b><br>
+          ① 서버 환경 변수 <code>PRESENTATION_PASSWORD</code>에 비밀번호를 넣고 서버를 다시 시작<br>
+          ② 내 데이터가 있는 브라우저에서 <a href="#" data-goto="connect">데이터 연동</a> &gt; 연동 현황에 비밀번호를 넣고 <b>지금 데이터를 발표용으로 저장</b><br>
+          ③ 그다음 이 버튼을 누르면 저장한 그래프와 인사이트가 열려요. 발표 컴퓨터는 <b>노트북 서버 주소</b>(같은 와이파이에서 <code>http://노트북IP:8000</code>)로 접속해야 해요.`);
+      } else if (r.status === 404 || r.status === 405) {
+        fail("<b>서버가 아직 예전 버전이에요.</b> 코드를 받은 뒤 노트북의 서버(uvicorn)를 다시 시작하세요.");
+      } else {
+        fail(`서버 오류로 불러오지 못했어요 (${r.status}). ${esc(detail)}`);
+      }
+    } catch { fail("서버에 연결하지 못했어요. 인터넷 연결이나 서버 주소를 확인하세요."); } finally { b.disabled = false; }
   });
   function renderPres(s) {
     const when = s.saved_at ? new Date(s.saved_at).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
@@ -586,7 +597,8 @@
     try {
       const r = await fetch("/api/presentation/save", { method: "POST", headers: { "X-User-Id": UID, "Content-Type": "application/json" }, body: JSON.stringify({ password: pw }) });
       if (r.ok) { renderPres({ ...(await r.json()), password_set: true }); $("#pres-pw").value = ""; toast("발표용 데이터로 저장했어요."); return; }
-      const msg = { 403: "비밀번호가 맞지 않아요.", 503: "서버에 저장 비밀번호가 설정되지 않았어요.", 400: "저장할 관심 그래프나 인사이트가 아직 없어요." }[r.status];
+      const msg = { 403: "비밀번호가 맞지 않아요.", 503: "서버에 저장 비밀번호(PRESENTATION_PASSWORD)가 설정되지 않았어요.", 400: "저장할 관심 그래프나 인사이트가 아직 없어요.",
+        404: "서버가 예전 버전이에요. 노트북의 서버(uvicorn)를 다시 시작하세요.", 405: "서버가 예전 버전이에요. 노트북의 서버(uvicorn)를 다시 시작하세요." }[r.status];
       toast(msg || "저장하지 못했어요.");
       if (r.status === 403) { $("#pres-pw").select(); }
     } catch { toast("저장하지 못했어요."); } finally { b.disabled = false; }
