@@ -572,15 +572,27 @@
   });
   function renderPres(s) {
     const when = s.saved_at ? new Date(s.saved_at).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
-    $("#pres-status").textContent = s.available
+    const lock = s.password_set === false;  // 서버에 비밀번호가 없으면 저장 자체가 막혀 있다
+    $("#pres-pw").disabled = $("#pres-save").disabled = lock;
+    $("#pres-status").textContent = (s.available
       ? `저장된 발표용 데이터: ${when} · 관심 노드 ${s.nodes}개 · 칼럼 ${s.insights}편`
-      : "아직 저장된 발표용 데이터가 없어요.";
+      : "아직 저장된 발표용 데이터가 없어요.") + (lock ? " · 서버에 저장 비밀번호(PRESENTATION_PASSWORD)가 없어 저장할 수 없어요." : "");
   }
-  $("#pres-save").addEventListener("click", async () => {
+  async function savePres() {
+    const pw = $("#pres-pw").value;
+    if (!pw) { toast("발표용 저장 비밀번호를 입력하세요."); $("#pres-pw").focus(); return; }
     if (!confirm("지금 이 브라우저의 관심 그래프와 인사이트를 발표용 데이터로 저장할까요?\n이전에 저장한 발표용 데이터는 바뀝니다.")) return;
-    try { renderPres(await api("/api/presentation/save", { method: "POST" })); toast("발표용 데이터로 저장했어요."); }
-    catch { toast("저장할 관심 그래프나 인사이트가 아직 없어요."); }
-  });
+    const b = $("#pres-save"); b.disabled = true;
+    try {
+      const r = await fetch("/api/presentation/save", { method: "POST", headers: { "X-User-Id": UID, "Content-Type": "application/json" }, body: JSON.stringify({ password: pw }) });
+      if (r.ok) { renderPres({ ...(await r.json()), password_set: true }); $("#pres-pw").value = ""; toast("발표용 데이터로 저장했어요."); return; }
+      const msg = { 403: "비밀번호가 맞지 않아요.", 503: "서버에 저장 비밀번호가 설정되지 않았어요.", 400: "저장할 관심 그래프나 인사이트가 아직 없어요." }[r.status];
+      toast(msg || "저장하지 못했어요.");
+      if (r.status === 403) { $("#pres-pw").select(); }
+    } catch { toast("저장하지 못했어요."); } finally { b.disabled = false; }
+  }
+  $("#pres-save").addEventListener("click", savePres);
+  $("#pres-pw").addEventListener("keydown", (e) => { if (e.key === "Enter") savePres(); });
   const loadConnect = loaders.connect;
   loaders.connect = () => { loadConnect(); if (!presenting()) api("/api/presentation").then(renderPres).catch(() => {}); };
   presLabel();

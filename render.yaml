@@ -12,6 +12,8 @@ services:
         sync: false
       - key: ANTHROPIC_API_KEY
         sync: false
+      - key: PRESENTATION_PASSWORD
+        sync: false
       - key: CRAWL_INTERVAL_MIN
         value: "120"
     disk:

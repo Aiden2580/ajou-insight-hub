@@ -8,7 +8,7 @@ os.environ["ENABLE_SCHEDULER"] = "0"
 
 from fastapi.testclient import TestClient  # noqa: E402
 
-from app import presentation  # noqa: E402
+from app import config, presentation  # noqa: E402
 from app.db import get_conn  # noqa: E402
 from app.main import app  # noqa: E402
 
@@ -16,21 +16,26 @@ OWNER = {"X-User-Id": "pres-owner-0001"}
 GUEST = {"X-User-Id": "p-guest-000001"}
 
 
+PW = {"password": "발표-비번-2026"}
+
+
 def test_save_and_load_presentation(monkeypatch, tmp_path):
     monkeypatch.setattr(presentation, "BUNDLED", tmp_path / "none.json")
+    monkeypatch.setattr(config, "PRESENTATION_PASSWORD", PW["password"])
+    monkeypatch.setattr(presentation.time, "sleep", lambda s: None)
     with TestClient(app) as cl:
         with get_conn() as c:
             c.execute("DELETE FROM meta WHERE k=?", (presentation.META_KEY,))
-        assert cl.get("/api/presentation").json() == {"available": False}
+        assert cl.get("/api/presentation").json() == {"available": False, "password_set": True}
         assert cl.post("/api/presentation/load", headers=GUEST).status_code == 404
-        assert cl.post("/api/presentation/save", headers=OWNER).status_code == 400  # 아직 데이터 없음
+        assert cl.post("/api/presentation/save", json=PW, headers=OWNER).status_code == 400  # 아직 데이터 없음
 
         cl.post("/api/signals", json={"kind": "keyword", "items": ["인공지능", "창업"]}, headers=OWNER)
         with get_conn() as c:
             c.execute("INSERT INTO insights(user_id,date,title,content_md,generated_by) VALUES(?,?,?,?,?)",
                       (OWNER["X-User-Id"], "2026-12-01", "발표 칼럼", "# 발표 칼럼\n본문", "test"))
         owner_graph = cl.get("/api/graph", headers=OWNER).json()
-        s = cl.post("/api/presentation/save", headers=OWNER).json()
+        s = cl.post("/api/presentation/save", json=PW, headers=OWNER).json()
         assert s["available"] and s["nodes"] == len(owner_graph["nodes"]) > 0 and s["insights"] == 1
 
         r = cl.post("/api/presentation/load", headers=GUEST)
@@ -46,8 +51,27 @@ def test_save_and_load_presentation(monkeypatch, tmp_path):
         assert cl.get("/api/presentation").json()["nodes"] == s["nodes"]
         assert len(cl.get("/api/graph", headers=OWNER).json()["nodes"]) == len(owner_graph["nodes"])
 
-        exp = cl.get("/api/presentation/export")
+        assert cl.post("/api/presentation/export").status_code == 403  # 원본 신호가 들어 있어 비밀번호 필요
+        exp = cl.post("/api/presentation/export", json=PW)
         assert exp.status_code == 200 and "attachment" in exp.headers["content-disposition"]
+
+
+def test_save_requires_password(monkeypatch):
+    """제3자가 발표용 데이터를 덮어쓰지 못하게 서버에서 비밀번호를 확인한다."""
+    monkeypatch.setattr(presentation.time, "sleep", lambda s: None)
+    user = {"X-User-Id": "pres-intruder-01"}
+    with TestClient(app) as cl:
+        cl.post("/api/signals", json={"kind": "keyword", "items": ["낚시"]}, headers=user)
+        monkeypatch.setattr(config, "PRESENTATION_PASSWORD", "")
+        r = cl.post("/api/presentation/save", json={"password": "아무거나"}, headers=user)
+        assert r.status_code == 503 and cl.get("/api/presentation").json()["password_set"] is False
+
+        monkeypatch.setattr(config, "PRESENTATION_PASSWORD", "correct-horse")
+        before = presentation.current()
+        for body in ({}, {"password": ""}, {"password": "wrong"}, {"password": 1234}):
+            assert cl.post("/api/presentation/save", json=body, headers=user).status_code == 403
+        assert presentation.current() == before  # 덮어쓰지 않음
+        assert cl.post("/api/presentation/save", json={"password": "correct-horse"}, headers=user).status_code == 200
 
 
 def test_bundled_snapshot_used_when_db_empty(monkeypatch, tmp_path):
